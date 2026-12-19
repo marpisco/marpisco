@@ -3,14 +3,19 @@ import type { Tokens } from "./tokens";
 export const FONT_FAMILY = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 export const CHAR_WIDTH_EM = 0.6;
 
-/** Card sizes: two half cards sit side by side in GitHub's 1012 px README column. */
-export const CARD_HALF = 495;
-export const CARD_FULL = 995;
+/**
+ * Intrinsic card sizes. GitHub applies max-width: 100% to images, so on a phone a card shrinks to the
+ * screen width (400 is close to it, text stays readable) and on desktop two half cards plus a gap fit
+ * the README column (about 800-900 px).
+ */
+export const CARD_HALF = 400;
+export const CARD_FULL = 804;
 
 export const BAR_HEIGHT = 40;
 export const PAD = 24;
 export const ROW_HEIGHT = 26;
-export const FONT_SIZE = 14;
+export const FONT_SIZE = 13;
+export const TITLE_SIZE = 14;
 export const TRACK_HEIGHT = 8;
 
 export function escapeXml(text: string): string {
@@ -33,6 +38,11 @@ export function truncate(text: string, maxChars: number): string {
 /** How many monospace characters of `size` px fit in `widthPx`. */
 export function maxChars(widthPx: number, size: number = FONT_SIZE): number {
   return Math.max(0, Math.floor(widthPx / (size * CHAR_WIDTH_EM)));
+}
+
+/** Total card height for content that ends `contentBottom` px below the content origin. */
+export function frameHeight(contentBottom: number): number {
+  return BAR_HEIGHT + PAD + contentBottom + PAD;
 }
 
 export function contentWidth(width: number): number {
@@ -85,16 +95,13 @@ export function cardFrame(opts: {
 <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="8" fill="${t.surface}" stroke="${t.border}"/>
 <path d="M1 ${BAR_HEIGHT - 0.5}H${width - 1}" stroke="${t.border}"/>
 ${dot(24)}${dot(46)}${dot(68)}
-${textRow({ x: 92, y: BAR_HEIGHT / 2 + 5, text: `$ ${opts.title}`, fill: t.accent })}
+${textRow({ x: 92, y: BAR_HEIGHT / 2 + 5, text: `$ ${opts.title}`, fill: t.accent, size: TITLE_SIZE })}
 <g transform="translate(${PAD} ${BAR_HEIGHT + PAD})">
 ${opts.body}
 </g>
 </svg>
 `;
 }
-
-/** Height shared by the half-width cards so a row of two lines up. */
-export const HALF_HEIGHT = 312;
 
 export function safeColor(color: string | null | undefined, fallback: string): string {
   return color !== null && color !== undefined && /^#[0-9a-fA-F]{3,8}$/.test(color) ? color : fallback;

@@ -1,10 +1,12 @@
 import type { LanguageTotal } from "../github";
-import { CARD_HALF, FONT_SIZE, HALF_HEIGHT, barRow, cardFrame, contentWidth, maxChars, safeColor, textRow, truncate } from "../svg";
+import { CARD_HALF, FONT_SIZE, barRow, cardFrame, contentWidth, frameHeight, maxChars, safeColor, textRow, truncate } from "../svg";
 import type { Tokens } from "../tokens";
 
 const ROW = 36;
 const MAX_ROWS = 6;
-const CAPTION_Y = 222;
+const EMPTY_BOTTOM = 20;
+const CAPTION_GAP = 26;
+const CAPTION_SIZE = 13;
 
 export function renderLanguagesCard(languages: readonly LanguageTotal[], tokens: Tokens): string {
   const width = contentWidth(CARD_HALF);
@@ -24,12 +26,14 @@ export function renderLanguagesCard(languages: readonly LanguageTotal[], tokens:
             ].join("\n");
           })
           .join("\n");
-  const caption = textRow({ x: 0, y: CAPTION_Y, text: "by public repos", fill: tokens.muted, size: 12 });
+  const rowsBottom = (shown.length - 1) * ROW + 30;
+  const captionY = rowsBottom + CAPTION_GAP;
+  const caption = textRow({ x: 0, y: captionY, text: "by public repos", fill: tokens.muted, size: CAPTION_SIZE });
   return cardFrame({
     title: "languages",
     width: CARD_HALF,
-    height: HALF_HEIGHT,
-    body: `${body}\n${caption}`,
+    height: frameHeight(shown.length === 0 ? EMPTY_BOTTOM : captionY + 6),
+    body: shown.length === 0 ? body : `${body}\n${caption}`,
     tokens,
     description: "Top languages by number of public repositories",
   });

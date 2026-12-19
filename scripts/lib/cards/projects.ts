@@ -1,20 +1,21 @@
 import { compactNumber } from "../format";
 import type { PinnedRepo } from "../github";
-import { CARD_HALF, HALF_HEIGHT, cardFrame, contentWidth, maxChars, safeColor, textRow, truncate } from "../svg";
+import { CARD_HALF, cardFrame, contentWidth, frameHeight, maxChars, safeColor, textRow, truncate } from "../svg";
 import type { Tokens } from "../tokens";
 
 const ROW = 37;
-const SMALL = 12;
+const SMALL = 13;
 const DOT_INDENT = 16;
 const STARS_RESERVED = 8;
+const MAX_ROWS = 6;
 
 export function renderProjectsCard(pinned: readonly PinnedRepo[], tokens: Tokens): string {
   const width = contentWidth(CARD_HALF);
+  const shown = pinned.slice(0, MAX_ROWS);
   const body =
-    pinned.length === 0
+    shown.length === 0
       ? textRow({ x: 0, y: 14, text: "nothing pinned yet", fill: tokens.muted })
-      : pinned
-          .slice(0, 6)
+      : shown
           .map((repo, i) => {
             const y = i * ROW + 12;
             const stars = `★ ${compactNumber(repo.stars)}`;
@@ -39,7 +40,7 @@ export function renderProjectsCard(pinned: readonly PinnedRepo[], tokens: Tokens
   return cardFrame({
     title: "ls projects/",
     width: CARD_HALF,
-    height: HALF_HEIGHT,
+    height: frameHeight(shown.length === 0 ? 20 : (shown.length - 1) * ROW + 12 + 17 + 6),
     body,
     tokens,
     description: "Pinned projects with descriptions and stars",

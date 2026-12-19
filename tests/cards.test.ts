@@ -23,6 +23,7 @@ const whoamiData = {
 
 const cards: [string, string, () => string][] = [
   ["whoami", "whoami", () => renderWhoamiCard(whoamiData, tokens)],
+  ["whoami compact", "whoami", () => renderWhoamiCard(whoamiData, tokens, "compact")],
   ["gh stats", "gh stats", () => renderStatsCard(profile, tokens)],
   ["languages", "languages", () => renderLanguagesCard(profile.languages, tokens)],
   ["wakatime", "wakatime", () => renderWakaTimeCard(waka, tokens)],
@@ -121,4 +122,38 @@ test("projects: null description, escaping, long name and empty list", () => {
   const empty = renderProjectsCard([], tokens);
   assertWellFormedSvg(empty);
   expect(empty).toContain("nothing pinned yet");
+});
+
+const widthOf = (svg: string) => Number(/<svg[^>]* width="(\d+)"/.exec(svg)?.[1]);
+const heightOf = (svg: string) => Number(/<svg[^>]* height="(\d+)"/.exec(svg)?.[1]);
+
+test("intrinsic widths: half cards 400, whoami 804 wide and 400 compact", () => {
+  expect(widthOf(renderStatsCard(profile, tokens))).toBe(400);
+  expect(widthOf(renderLanguagesCard(profile.languages, tokens))).toBe(400);
+  expect(widthOf(renderWakaTimeCard(waka, tokens))).toBe(400);
+  expect(widthOf(renderProjectsCard(profile.pinned, tokens))).toBe(400);
+  expect(widthOf(renderWhoamiCard(whoamiData, tokens))).toBe(804);
+  expect(widthOf(renderWhoamiCard(whoamiData, tokens, "compact"))).toBe(400);
+});
+
+test("every text is at least 13 SVG units so it stays readable when scaled to a phone", () => {
+  for (const [, , render] of cards) {
+    for (const m of render().matchAll(/font-size="([\d.]+)"/g)) expect(Number(m[1])).toBeGreaterThanOrEqual(13);
+  }
+});
+
+test("compact whoami wraps the bio on more lines than the wide one", () => {
+  const lines = (svg: string) => svg.split("\n").filter((l) => l.includes(tokens.text) && l.includes("<text")).length;
+  expect(lines(renderWhoamiCard(whoamiData, tokens, "compact"))).toBeGreaterThan(lines(renderWhoamiCard(whoamiData, tokens)));
+  expect(lines(renderWhoamiCard({ ...whoamiData, bio: "word ".repeat(200) }, tokens, "compact"))).toBeLessThanOrEqual(4);
+});
+
+test("heights follow the content", () => {
+  const one = renderProjectsCard(profile.pinned.slice(0, 1), tokens);
+  const six = renderProjectsCard(profile.pinned, tokens);
+  expect(heightOf(one)).toBeLessThan(heightOf(six));
+  expect(heightOf(renderProjectsCard([], tokens))).toBeLessThan(130);
+  expect(heightOf(renderWakaTimeCard(null, tokens))).toBeLessThan(130);
+  expect(heightOf(renderLanguagesCard([], tokens))).toBeLessThan(130);
+  expect(heightOf(renderWakaTimeCard(waka, tokens))).toBeGreaterThan(heightOf(renderWakaTimeCard({ ...waka, lastWeek: { ...waka.lastWeek, languages: [] } }, tokens)));
 });

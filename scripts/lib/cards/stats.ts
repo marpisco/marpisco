@@ -1,6 +1,6 @@
 import { compactNumber } from "../format";
 import type { ProfileData } from "../github";
-import { CARD_HALF, HALF_HEIGHT, cardFrame, contentWidth, textRow } from "../svg";
+import { CARD_HALF, cardFrame, contentWidth, frameHeight, textRow } from "../svg";
 import type { Tokens } from "../tokens";
 
 const ROW = 36;
@@ -24,7 +24,7 @@ export function renderStatsCard(data: ProfileData, tokens: Tokens): string {
   return cardFrame({
     title: "gh stats",
     width: CARD_HALF,
-    height: HALF_HEIGHT,
+    height: frameHeight((rows.length - 1) * ROW + 22),
     body,
     tokens,
     description: "GitHub stats: repositories, stars, followers, contributions and streaks",

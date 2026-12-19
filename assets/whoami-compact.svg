@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="254" viewBox="0 0 400 254" role="img" aria-labelledby="t d">
+<title id="t">$ whoami</title>
+<desc id="d">Marco Pisco, software developer and system administrator</desc>
+<rect x="0.5" y="0.5" width="399" height="253" rx="8" fill="#161a17" stroke="#2f3630"/>
+<path d="M1 39.5H399" stroke="#2f3630"/>
+<circle cx="24" cy="20" r="6" fill="#6b736b"/><circle cx="46" cy="20" r="6" fill="#6b736b"/><circle cx="68" cy="20" r="6" fill="#6b736b"/>
+<text x="92" y="25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7ee787">$ whoami</text>
+<g transform="translate(24 64)">
+<text x="0" y="22" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#f0f3f0">Marco Pisco</text>
+<text x="0" y="48" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8fb8ff">software developer and system administrator</text>
+<text x="0" y="78" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">From Portugal. I work with a lot of stuff day</text>
+<text x="0" y="100" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">to day, mostly .NET and C#, and try to</text>
+<text x="0" y="122" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">include a little bit of everything here.</text>
+<text x="0" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7ee787">→ marcopisco.com</text>
+</g>
+</svg>

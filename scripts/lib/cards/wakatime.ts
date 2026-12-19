@@ -1,5 +1,5 @@
 import { formatDuration } from "../format";
-import { CARD_HALF, FONT_SIZE, HALF_HEIGHT, barRow, cardFrame, contentWidth, maxChars, textRow, truncate } from "../svg";
+import { CARD_HALF, FONT_SIZE, barRow, cardFrame, contentWidth, frameHeight, maxChars, textRow, truncate } from "../svg";
 import type { Tokens } from "../tokens";
 import type { WakaTimeData } from "../wakatime";
 
@@ -9,10 +9,10 @@ const TOP_LANGUAGES = 5;
 /** `null` renders the "no data yet" state (the stats API is down or not ready). */
 export function renderWakaTimeCard(data: WakaTimeData | null, tokens: Tokens): string {
   const width = contentWidth(CARD_HALF);
-  const frame = (body: string, description: string) =>
-    cardFrame({ title: "wakatime", width: CARD_HALF, height: HALF_HEIGHT, body, tokens, description });
+  const frame = (body: string, bottom: number, description: string) =>
+    cardFrame({ title: "wakatime", width: CARD_HALF, height: frameHeight(bottom), body, tokens, description });
   if (data === null) {
-    return frame(textRow({ x: 0, y: 14, text: "no data yet", fill: tokens.muted }), "WakaTime coding time: no data yet");
+    return frame(textRow({ x: 0, y: 14, text: "no data yet", fill: tokens.muted }), 20, "WakaTime coding time: no data yet");
   }
   const rows: string[] = [
     textRow({ x: 0, y: 14, text: "last 7 days", fill: tokens.subtle }),
@@ -27,10 +27,11 @@ export function renderWakaTimeCard(data: WakaTimeData | null, tokens: Tokens): s
       barRow({ x: 0, y: y + 8, width, percent: lang.percent, fill: tokens.accent, track: tokens.border }),
     );
   });
-  const totalY = (TOP_LANGUAGES + 1) * ROW + 14 + 8;
+  const shown = Math.min(TOP_LANGUAGES, data.lastWeek.languages.length);
+  const totalY = (shown + 1) * ROW + 14 + 8;
   rows.push(
     textRow({ x: 0, y: totalY, text: truncate(`all time, since ${data.allTime.start}`, maxChars(width - 100)), fill: tokens.subtle }),
     textRow({ x: width, y: totalY, text: formatDuration(data.allTime.totalSeconds), fill: tokens.date, anchor: "end" }),
   );
-  return frame(rows.join("\n"), "WakaTime coding time: last 7 days by language and all-time total");
+  return frame(rows.join("\n"), totalY + 8, "WakaTime coding time: last 7 days by language and all-time total");
 }

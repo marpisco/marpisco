@@ -1,29 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="495" height="312" viewBox="0 0 495 312" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="330" viewBox="0 0 400 330" role="img" aria-labelledby="t d">
 <title id="t">$ languages</title>
 <desc id="d">Top languages by number of public repositories</desc>
-<rect x="0.5" y="0.5" width="494" height="311" rx="8" fill="#161a17" stroke="#2f3630"/>
-<path d="M1 39.5H494" stroke="#2f3630"/>
+<rect x="0.5" y="0.5" width="399" height="329" rx="8" fill="#161a17" stroke="#2f3630"/>
+<path d="M1 39.5H399" stroke="#2f3630"/>
 <circle cx="24" cy="20" r="6" fill="#6b736b"/><circle cx="46" cy="20" r="6" fill="#6b736b"/><circle cx="68" cy="20" r="6" fill="#6b736b"/>
 <text x="92" y="25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7ee787">$ languages</text>
 <g transform="translate(24 64)">
-<text x="0" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9">HTML</text>
-<text x="447" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#9aa39a">23.5%</text>
-<rect x="0" y="22" width="447" height="8" rx="4" fill="#2f3630"/><rect x="0" y="22" width="105.18" height="8" rx="4" fill="#e34c26"/>
-<text x="0" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9">PHP</text>
-<text x="447" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#9aa39a">23.5%</text>
-<rect x="0" y="58" width="447" height="8" rx="4" fill="#2f3630"/><rect x="0" y="58" width="105.18" height="8" rx="4" fill="#4F5D95"/>
-<text x="0" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9">Python</text>
-<text x="447" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#9aa39a">23.5%</text>
-<rect x="0" y="94" width="447" height="8" rx="4" fill="#2f3630"/><rect x="0" y="94" width="105.18" height="8" rx="4" fill="#3572A5"/>
-<text x="0" y="122" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9">Java</text>
-<text x="447" y="122" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#9aa39a">17.6%</text>
-<rect x="0" y="130" width="447" height="8" rx="4" fill="#2f3630"/><rect x="0" y="130" width="78.9" height="8" rx="4" fill="#b07219"/>
-<text x="0" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9">C++</text>
-<text x="447" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#9aa39a">5.9%</text>
-<rect x="0" y="166" width="447" height="8" rx="4" fill="#2f3630"/><rect x="0" y="166" width="26.28" height="8" rx="4" fill="#f34b7d"/>
-<text x="0" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9">TypeScript</text>
-<text x="447" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#9aa39a">5.9%</text>
-<rect x="0" y="202" width="447" height="8" rx="4" fill="#2f3630"/><rect x="0" y="202" width="26.28" height="8" rx="4" fill="#3178c6"/>
-<text x="0" y="222" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#6b736b">by public repos</text>
+<text x="0" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">HTML</text>
+<text x="352" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">23.5%</text>
+<rect x="0" y="22" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="22" width="82.83" height="8" rx="4" fill="#e34c26"/>
+<text x="0" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">PHP</text>
+<text x="352" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">23.5%</text>
+<rect x="0" y="58" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="58" width="82.83" height="8" rx="4" fill="#4F5D95"/>
+<text x="0" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">Python</text>
+<text x="352" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">23.5%</text>
+<rect x="0" y="94" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="94" width="82.83" height="8" rx="4" fill="#3572A5"/>
+<text x="0" y="122" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">Java</text>
+<text x="352" y="122" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">17.6%</text>
+<rect x="0" y="130" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="130" width="62.13" height="8" rx="4" fill="#b07219"/>
+<text x="0" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">C++</text>
+<text x="352" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">5.9%</text>
+<rect x="0" y="166" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="166" width="20.7" height="8" rx="4" fill="#f34b7d"/>
+<text x="0" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">TypeScript</text>
+<text x="352" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">5.9%</text>
+<rect x="0" y="202" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="202" width="20.7" height="8" rx="4" fill="#3178c6"/>
+<text x="0" y="236" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#6b736b">by public repos</text>
 </g>
 </svg>

@@ -39,8 +39,14 @@ test("the README has no plain pinned-projects list below the cards", () => {
   expect(readme).toContain("rendered daily by a GitHub Action");
 });
 
+test("the README is responsive: no width attributes, a compact whoami for phones", () => {
+  expect(readme).not.toMatch(/<img [^>]*width=/);
+  expect(readme).toContain('<source media="(max-width: 767px)" srcset="assets/whoami-compact.svg">');
+  expect(readme).toContain("<picture>");
+});
+
 test("the README starts with the whoami card, has no banner and uses real alt text on every card", () => {
-  expect(readme.trimStart().startsWith("<a href=\"https://marcopisco.com\"><img src=\"assets/whoami.svg\"")).toBe(true);
+  expect(readme.trimStart().startsWith("<a href=\"https://marcopisco.com\"><picture>")).toBe(true);
   expect(readme).not.toContain("banner");
   expect(existsSync(".github/banner.svg")).toBe(false);
   const imgs = readme.match(/<img [^>]*>/g) ?? [];

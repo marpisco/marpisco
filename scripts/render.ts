@@ -34,6 +34,7 @@ export async function renderAll(deps: Deps): Promise<RenderResult> {
   const profile = await deps.profile();
   const files: Record<string, string> = {
     "whoami.svg": renderWhoamiCard(PROFILE, deps.tokens),
+    "whoami-compact.svg": renderWhoamiCard(PROFILE, deps.tokens, "compact"),
     "stats.svg": renderStatsCard(profile, deps.tokens),
     "languages.svg": renderLanguagesCard(profile.languages, deps.tokens),
     "projects.svg": renderProjectsCard(profile.pinned, deps.tokens),
@@ -59,6 +60,19 @@ export function writeChanged(dir: string, files: Record<string, string>): string
     written.push(name);
   }
   return written;
+}
+
+/** The text every no-data card contains; an older no-data card may be replaced, real data never. */
+const NO_DATA_MARKER = "no data yet";
+
+/** Placeholders to write: the file is missing or is itself an older placeholder. */
+export function usablePlaceholders(dir: string, placeholders: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(placeholders).filter(([name]) => {
+      const path = join(dir, name);
+      return !existsSync(path) || readFileSync(path, "utf8").includes(NO_DATA_MARKER);
+    }),
+  );
 }
 
 function readFixture<T>(name: string): T {
@@ -89,7 +103,7 @@ async function main(argv: string[]): Promise<number> {
 
   const { files, placeholders, warnings } = await renderAll(deps);
   for (const warning of warnings) console.warn(`warning: ${warning}`);
-  const fresh = Object.fromEntries(Object.entries(placeholders).filter(([name]) => !existsSync(join(out, name))));
+  const fresh = usablePlaceholders(out, placeholders);
   const written = writeChanged(out, { ...files, ...fresh });
   console.log(written.length === 0 ? "unchanged" : `updated: ${written.join(", ")}`);
   return 0;
