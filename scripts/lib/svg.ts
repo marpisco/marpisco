@@ -1,0 +1,94 @@
+import type { Tokens } from "./tokens";
+
+export const FONT_FAMILY = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+export const CHAR_WIDTH_EM = 0.6;
+
+/** Card sizes: two half cards sit side by side in GitHub's 1012 px README column. */
+export const CARD_HALF = 495;
+export const CARD_FULL = 995;
+
+export const BAR_HEIGHT = 40;
+export const PAD = 24;
+export const ROW_HEIGHT = 26;
+export const FONT_SIZE = 14;
+export const TRACK_HEIGHT = 8;
+
+export function escapeXml(text: string): string {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
+/** Cuts to maxChars code points, ending with an ellipsis when something was removed. */
+export function truncate(text: string, maxChars: number): string {
+  const chars = [...text];
+  if (chars.length <= maxChars) return text;
+  if (maxChars <= 0) return "";
+  return `${chars.slice(0, maxChars - 1).join("")}…`;
+}
+
+/** How many monospace characters of `size` px fit in `widthPx`. */
+export function maxChars(widthPx: number, size: number = FONT_SIZE): number {
+  return Math.max(0, Math.floor(widthPx / (size * CHAR_WIDTH_EM)));
+}
+
+export function contentWidth(width: number): number {
+  return width - PAD * 2;
+}
+
+export function textRow(opts: {
+  x: number;
+  y: number;
+  text: string;
+  fill: string;
+  size?: number;
+  weight?: number;
+  anchor?: "start" | "end";
+}): string {
+  const size = opts.size ?? FONT_SIZE;
+  const weight = opts.weight === undefined ? "" : ` font-weight="${opts.weight}"`;
+  const anchor = opts.anchor === "end" ? ' text-anchor="end"' : "";
+  return `<text x="${opts.x}" y="${opts.y}" font-family="${FONT_FAMILY}" font-size="${size}"${weight}${anchor} fill="${opts.fill}">${escapeXml(opts.text)}</text>`;
+}
+
+/** A track with a fill of `percent` (clamped to 0-100; 0 draws only the track). */
+export function barRow(opts: { x: number; y: number; width: number; percent: number; fill: string; track: string }): string {
+  const percent = Number.isFinite(opts.percent) ? Math.min(100, Math.max(0, opts.percent)) : 0;
+  const track = `<rect x="${opts.x}" y="${opts.y}" width="${opts.width}" height="${TRACK_HEIGHT}" rx="4" fill="${opts.track}"/>`;
+  if (percent === 0) return track;
+  const filled = Math.round(opts.width * percent) / 100;
+  return `${track}<rect x="${opts.x}" y="${opts.y}" width="${filled}" height="${TRACK_HEIGHT}" rx="4" fill="${opts.fill}"/>`;
+}
+
+/**
+ * Terminal window around `body`. Body coordinates start at the content origin (below the title bar,
+ * inside the padding). No timestamps: the same input always gives the same bytes.
+ */
+export function cardFrame(opts: {
+  title: string;
+  width: number;
+  height: number;
+  body: string;
+  tokens: Tokens;
+  description: string;
+}): string {
+  const { width, height, tokens: t } = opts;
+  const title = escapeXml(opts.title);
+  const description = escapeXml(opts.description);
+  const dot = (cx: number) => `<circle cx="${cx}" cy="${BAR_HEIGHT / 2}" r="6" fill="${t.muted}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="t d">
+<title id="t">$ ${title}</title>
+<desc id="d">${description}</desc>
+<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="8" fill="${t.surface}" stroke="${t.border}"/>
+<path d="M1 ${BAR_HEIGHT - 0.5}H${width - 1}" stroke="${t.border}"/>
+${dot(24)}${dot(46)}${dot(68)}
+${textRow({ x: 92, y: BAR_HEIGHT / 2 + 5, text: `$ ${opts.title}`, fill: t.accent })}
+<g transform="translate(${PAD} ${BAR_HEIGHT + PAD})">
+${opts.body}
+</g>
+</svg>
+`;
+}
