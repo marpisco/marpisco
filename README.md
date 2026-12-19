@@ -1,5 +1,3 @@
-![marpisco banner](.github/banner.svg)
-
 <a href="https://marcopisco.com"><img src="assets/whoami.svg" width="100%" alt="$ whoami: Marco Pisco, software developer and system administrator"></a>
 
 <img src="assets/stats.svg" width="49%" alt="GitHub stats: repositories, stars, followers, contributions and streaks">

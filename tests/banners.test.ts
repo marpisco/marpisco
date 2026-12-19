@@ -6,8 +6,8 @@ import { join } from "node:path";
 import { BANNERS, bannerReadmeLine, ensureReadmeBanner, writeBanner } from "../scripts/banners";
 import { assertWellFormedSvg } from "./helpers/xml";
 
-test("BANNERS has the six repos exactly once", () => {
-  expect(BANNERS.map((b) => b.repo).sort()).toEqual(["auth", "design", "marcopisco.com", "marpisco", "ss", "stats"]);
+test("BANNERS has the five repos exactly once (the profile repo has no banner)", () => {
+  expect(BANNERS.map((b) => b.repo).sort()).toEqual(["auth", "design", "marcopisco.com", "ss", "stats"]);
 });
 
 test("every description is non-empty and under 100 characters", () => {

@@ -39,8 +39,10 @@ test("the README has no plain pinned-projects list below the cards", () => {
   expect(readme).toContain("rendered daily by a GitHub Action");
 });
 
-test("the README opens with the banner and uses real alt text on every card", () => {
-  expect(readme.trimStart().startsWith("![marpisco banner](.github/banner.svg)")).toBe(true);
+test("the README starts with the whoami card, has no banner and uses real alt text on every card", () => {
+  expect(readme.trimStart().startsWith("<a href=\"https://marcopisco.com\"><img src=\"assets/whoami.svg\"")).toBe(true);
+  expect(readme).not.toContain("banner");
+  expect(existsSync(".github/banner.svg")).toBe(false);
   const imgs = readme.match(/<img [^>]*>/g) ?? [];
   expect(imgs).toHaveLength(5);
   for (const tag of imgs) expect(tag).toMatch(/alt="[^"]{10,}"/);

@@ -1,13 +1,13 @@
 import { bannerSvg } from "@marpisco/design";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
 export type BannerEntry = { repo: string; description: string };
 
 /**
  * The one table of banner texts. `bannerSvg` prefixes the title with `marpisco/` in the window bar and
  * prints it after the prompt, so `repo` is passed as the title as it is. Descriptions match each
- * repo's GitHub description.
+ * repo's GitHub description. The profile repo has no banner: its README starts with the whoami card.
  */
 export const BANNERS: readonly BannerEntry[] = [
   { repo: "design", description: "Shared terminal-style design: tokens, CSS and helpers for marpisco sites" },
@@ -15,7 +15,6 @@ export const BANNERS: readonly BannerEntry[] = [
   { repo: "ss", description: "Screenshot host: ShareX uploads, share links and a dashboard" },
   { repo: "stats", description: "Small API that serves my WakaTime stats to the website and the profile" },
   { repo: "marcopisco.com", description: "My personal website: terminal style, English and Portuguese" },
-  { repo: "marpisco", description: "Profile README: GitHub stats, languages, WakaTime and projects" },
 ];
 
 const BANNER_PATH = ".github/banner.svg";
@@ -47,8 +46,7 @@ function main(argv: string[]): number {
   const targets = new Map<string, string>();
   let previewDir: string | undefined;
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--self") targets.set("marpisco", resolve("."));
-    else if (argv[i] === "--repo") {
+    if (argv[i] === "--repo") {
       const [repo, path] = (argv[++i] ?? "").split(/=(.*)/s);
       if (repo && path) targets.set(repo, path);
     } else if (argv[i] === "--preview-dir") previewDir = argv[++i];
