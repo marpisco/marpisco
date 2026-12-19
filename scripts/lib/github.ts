@@ -8,7 +8,7 @@ export type PinnedRepo = {
   languageColor: string | null;
   url: string;
 };
-export type LanguageTotal = { name: string; color: string | null; bytes: number; percent: number };
+export type LanguageTotal = { name: string; color: string | null; repos: number; percent: number };
 export type ProfileData = {
   login: string;
   name: string | null;
@@ -24,7 +24,7 @@ export type ProfileData = {
 };
 
 const GRAPHQL_URL = "https://api.github.com/graphql";
-const TOP_LANGUAGES = 8;
+const TOP_LANGUAGES = 6;
 
 export async function graphql<T>(
   query: string,
@@ -47,24 +47,24 @@ export async function graphql<T>(
   return body.data;
 }
 
-export function languageTotals(
-  repos: readonly { languages: readonly { name: string; color: string | null; size: number }[] }[],
+/** Share of public repos by primary language (repos without a language are not counted). */
+export function languagesByRepo(
+  repos: readonly { primaryLanguage: { name: string; color: string | null } | null }[],
   top: number,
 ): LanguageTotal[] {
-  const byName = new Map<string, { color: string | null; bytes: number }>();
+  const byName = new Map<string, { color: string | null; repos: number }>();
   for (const repo of repos) {
-    for (const lang of repo.languages) {
-      const entry = byName.get(lang.name) ?? { color: lang.color, bytes: 0 };
-      entry.bytes += lang.size;
-      byName.set(lang.name, entry);
-    }
+    if (repo.primaryLanguage === null) continue;
+    const entry = byName.get(repo.primaryLanguage.name) ?? { color: repo.primaryLanguage.color, repos: 0 };
+    entry.repos += 1;
+    byName.set(repo.primaryLanguage.name, entry);
   }
-  const all = [...byName].map(([name, v]) => ({ name, color: v.color, bytes: v.bytes }));
-  const total = all.reduce((sum, l) => sum + l.bytes, 0);
+  const all = [...byName].map(([name, v]) => ({ name, color: v.color, repos: v.repos }));
+  const total = all.reduce((sum, l) => sum + l.repos, 0);
   return all
-    .sort((a, b) => b.bytes - a.bytes || a.name.localeCompare(b.name))
+    .sort((a, b) => b.repos - a.repos || a.name.localeCompare(b.name))
     .slice(0, top)
-    .map((l) => ({ ...l, percent: Math.round((l.bytes / total) * 10_000) / 100 }));
+    .map((l) => ({ ...l, percent: Math.round((l.repos / total) * 10_000) / 100 }));
 }
 
 const USER_QUERY = `query($login: String!) { user(login: $login) {
@@ -75,7 +75,7 @@ const USER_QUERY = `query($login: String!) { user(login: $login) {
 const REPOS_QUERY = `query($login: String!, $after: String) { user(login: $login) {
   repositories(first: 100, after: $after, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER) {
     totalCount
-    nodes { stargazerCount languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } } }
+    nodes { stargazerCount primaryLanguage { name color } }
     pageInfo { hasNextPage endCursor }
   }
 } }`;
@@ -107,7 +107,7 @@ type ReposResponse = {
   user: {
     repositories: {
       totalCount: number;
-      nodes: { stargazerCount: number; languages: { edges: { size: number; node: { name: string; color: string | null } }[] } }[];
+      nodes: { stargazerCount: number; primaryLanguage: { name: string; color: string | null } | null }[];
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
     };
   };
@@ -166,10 +166,7 @@ export async function fetchProfile(login: string, token: string, fetchImpl: type
     contributionsThisYear,
     currentStreak: streaks.current,
     longestStreak: streaks.longest,
-    languages: languageTotals(
-      repos.map((r) => ({ languages: r.languages.edges.map((e) => ({ name: e.node.name, color: e.node.color, size: e.size })) })),
-      TOP_LANGUAGES,
-    ),
+    languages: languagesByRepo(repos, TOP_LANGUAGES),
     pinned: user.pinnedItems.nodes.map((n) => ({
       name: n.name,
       description: n.description,

@@ -80,12 +80,16 @@ test("stats shows 1.2k for 1234 stars and the streaks", () => {
 });
 
 test("languages bars never exceed the track and unknown colors fall back", () => {
-  const svg = renderLanguagesCard([{ name: "X", color: null, bytes: 1, percent: 140 }, { name: "Y", color: 'bad"', bytes: 1, percent: 5 }], tokens);
+  const svg = renderLanguagesCard([{ name: "X", color: null, repos: 1, percent: 140 }, { name: "Y", color: 'bad"', repos: 1, percent: 5 }], tokens);
   assertWellFormedSvg(svg);
   const widths = [...svg.matchAll(/<rect x="0" y="[\d.]+" width="([\d.]+)" height="8"/g)].map((m) => Number(m[1]));
   const track = Math.max(...widths);
   expect(widths.every((w) => w <= track)).toBe(true);
   expect(svg).not.toContain('bad"');
+});
+
+test("languages card says it is weighted by repos", () => {
+  expect(renderLanguagesCard(profile.languages, tokens)).toContain("by public repos");
 });
 
 test("languages with no data renders a muted no data line", () => {

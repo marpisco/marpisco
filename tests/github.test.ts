@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { fetchProfile, graphql, languageTotals } from "../scripts/lib/github";
+import { fetchProfile, graphql, languagesByRepo } from "../scripts/lib/github";
 
 type Call = { query: string; variables: Record<string, unknown>; auth: string | null };
 
@@ -38,7 +38,7 @@ function fakeGithub(opts: { active?: string[]; pages?: number; user?: object } =
       data = {
         user: { repositories: {
           totalCount: 5,
-          nodes: [{ stargazerCount: 10, languages: { edges: [{ size: 100, node: { name: "TypeScript", color: "#3178c6" } }] } }],
+          nodes: [{ stargazerCount: 10, primaryLanguage: { name: "TypeScript", color: "#3178c6" } }],
           pageInfo: { hasNextPage: page < pages, endCursor: String(page + 1) },
         } },
       };
@@ -68,18 +68,19 @@ test("graphql sends the bearer token and throws on errors without leaking it", a
   expect((err2 as Error).message).not.toContain("SECRET-TOKEN");
 });
 
-test("languageTotals sums by name, sorts, keeps the top N and computes percent against all bytes", () => {
-  const repos = [
-    { languages: [{ name: "TypeScript", color: "#3178c6", size: 400 }, { name: "C#", color: "#178600", size: 300 }] },
-    { languages: [{ name: "TypeScript", color: "#3178c6", size: 200 }, { name: "Shell", color: null, size: 100 }] },
-  ];
-  const top = languageTotals(repos, 2);
-  expect(top.map((l) => [l.name, l.bytes, l.percent])).toEqual([["TypeScript", 600, 60], ["C#", 300, 30]]);
+test("languagesByRepo counts repos by primary language and computes percent of repos with a language", () => {
+  const p = (name: string, color: string | null = null) => ({ primaryLanguage: { name, color } });
+  const top = languagesByRepo([p("PHP", "#4F5D95"), p("PHP"), p("PHP"), p("Python", "#3572A5"), { primaryLanguage: null }], 6);
+  expect(top.map((l) => [l.name, l.repos, l.percent])).toEqual([["PHP", 3, 75], ["Python", 1, 25]]);
+  expect(top[0]?.color).toBe("#4F5D95");
 });
 
-test("languageTotals with no repos is empty and a null color stays null", () => {
-  expect(languageTotals([], 6)).toEqual([]);
-  expect(languageTotals([{ languages: [{ name: "Makefile", color: null, size: 5 }] }], 6)[0]?.color).toBeNull();
+test("languagesByRepo keeps the top N, breaks ties by name, handles no repos and a null color", () => {
+  const p = (name: string) => ({ primaryLanguage: { name, color: null } });
+  expect(languagesByRepo([p("B"), p("A"), p("C")], 2).map((l) => l.name)).toEqual(["A", "B"]);
+  expect(languagesByRepo([], 6)).toEqual([]);
+  expect(languagesByRepo([{ primaryLanguage: null }], 6)).toEqual([]);
+  expect(languagesByRepo([p("Makefile")], 6)[0]?.color).toBeNull();
 });
 
 test("fetchProfile pages repositories until hasNextPage is false", async () => {
@@ -88,7 +89,7 @@ test("fetchProfile pages repositories until hasNextPage is false", async () => {
   expect(calls.filter((c) => c.query.includes("repositories")).length).toBe(2);
   expect(profile.stars).toBe(20);
   expect(profile.publicRepos).toBe(5);
-  expect(profile.languages[0]).toMatchObject({ name: "TypeScript", bytes: 200, percent: 100 });
+  expect(profile.languages[0]).toMatchObject({ name: "TypeScript", repos: 2, percent: 100 });
 });
 
 test("fetchProfile queries one contributionsCollection per year from account creation", async () => {

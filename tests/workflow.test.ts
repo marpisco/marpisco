@@ -33,6 +33,12 @@ test("the old waka-readme workflow is gone and the README has no third-party car
   expect(readme).not.toContain("START_SECTION");
 });
 
+test("the README has no plain pinned-projects list below the cards", () => {
+  expect(readme).not.toContain("Pinned projects:");
+  expect(readme).not.toContain("https://github.com/marpisco/ClassLink");
+  expect(readme).toContain("rendered daily by a GitHub Action");
+});
+
 test("the README opens with the banner and uses real alt text on every card", () => {
   expect(readme.trimStart().startsWith("![marpisco banner](.github/banner.svg)")).toBe(true);
   const imgs = readme.match(/<img [^>]*>/g) ?? [];

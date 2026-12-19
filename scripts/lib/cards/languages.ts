@@ -4,6 +4,7 @@ import type { Tokens } from "../tokens";
 
 const ROW = 36;
 const MAX_ROWS = 6;
+const CAPTION_Y = 222;
 
 export function renderLanguagesCard(languages: readonly LanguageTotal[], tokens: Tokens): string {
   const width = contentWidth(CARD_HALF);
@@ -23,12 +24,13 @@ export function renderLanguagesCard(languages: readonly LanguageTotal[], tokens:
             ].join("\n");
           })
           .join("\n");
+  const caption = textRow({ x: 0, y: CAPTION_Y, text: "by public repos", fill: tokens.muted, size: 12 });
   return cardFrame({
     title: "languages",
     width: CARD_HALF,
     height: HALF_HEIGHT,
-    body,
+    body: `${body}\n${caption}`,
     tokens,
-    description: "Top languages across public repositories",
+    description: "Top languages by number of public repositories",
   });
 }
