@@ -1,0 +1,23 @@
+{
+  "updatedAt": "2026-12-19T10:00:00Z",
+  "lastWeek": {
+    "start": "2026-12-12", "end": "2026-12-18", "totalSeconds": 80280,
+    "languages": [
+      { "name": "Other", "seconds": 28000, "percent": 34.88 },
+      { "name": "Markdown", "seconds": 17000, "percent": 21.18 },
+      { "name": "C#", "seconds": 3600, "percent": 4.48 },
+      { "name": "PowerShell", "seconds": 3000, "percent": 3.74 },
+      { "name": "TypeScript", "seconds": 2500, "percent": 3.11 },
+      { "name": "Bash", "seconds": 1800, "percent": 2.24 }
+    ]
+  },
+  "allTime": {
+    "start": "2024-01-18", "end": "2026-12-18", "totalSeconds": 4803660,
+    "languages": [
+      { "name": "Markdown", "seconds": 1289520, "percent": 22.35 },
+      { "name": "Other", "seconds": 900000, "percent": 18.74 },
+      { "name": "C#", "seconds": 500000, "percent": 10.41 },
+      { "name": "TypeScript", "seconds": 400000, "percent": 8.33 }
+    ]
+  }
+}

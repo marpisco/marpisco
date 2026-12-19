@@ -1,0 +1,29 @@
+{
+  "login": "marpisco",
+  "name": "Marco Pisco",
+  "bio": "Synthetic fixture bio",
+  "publicRepos": 24,
+  "stars": 1234,
+  "followers": 58,
+  "contributionsThisYear": 1432,
+  "currentStreak": 12,
+  "longestStreak": 87,
+  "languages": [
+    { "name": "TypeScript", "color": "#3178c6", "bytes": 600000, "percent": 41.2 },
+    { "name": "C#", "color": "#178600", "bytes": 300000, "percent": 20.6 },
+    { "name": "Shell", "color": "#89e051", "bytes": 150000, "percent": 10.3 },
+    { "name": "PowerShell", "color": "#012456", "bytes": 120000, "percent": 8.2 },
+    { "name": "HTML", "color": "#e34c26", "bytes": 90000, "percent": 6.2 },
+    { "name": "CSS", "color": "#663399", "bytes": 60000, "percent": 4.1 },
+    { "name": "Python", "color": "#3572A5", "bytes": 40000, "percent": 2.7 },
+    { "name": "Makefile", "color": null, "bytes": 10000, "percent": 0.7 }
+  ],
+  "pinned": [
+    { "name": "mpisco-sysadmin", "description": "Home lab operations: hosts, scripts and runbooks.", "stars": 12, "language": "Shell", "languageColor": "#89e051", "url": "https://github.com/marpisco/mpisco-sysadmin" },
+    { "name": "marcopisco.com", "description": "Personal website, terminal style, EN/PT.", "stars": 5, "language": "TypeScript", "languageColor": "#3178c6", "url": "https://github.com/marpisco/marcopisco.com" },
+    { "name": "no-description-repo", "description": null, "stars": 0, "language": null, "languageColor": null, "url": "https://github.com/marpisco/no-description-repo" },
+    { "name": "a-really-long-repository-name-that-keeps-going-and-going-until-it-no-longer-fits-in-any-frame-123", "description": "A & B <c> \"quoted\" description that is also quite long so that it needs truncating inside its row", "stars": 1200, "language": "C#", "languageColor": "#178600", "url": "https://github.com/marpisco/long" },
+    { "name": "design", "description": "Shared terminal-style design tokens and helpers.", "stars": 3, "language": "TypeScript", "languageColor": "#3178c6", "url": "https://github.com/marpisco/design" },
+    { "name": "auth", "description": "Small OIDC provider on Cloudflare Workers.", "stars": 2, "language": "TypeScript", "languageColor": "#3178c6", "url": "https://github.com/marpisco/auth" }
+  ]
+}

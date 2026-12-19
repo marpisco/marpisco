@@ -1,0 +1,17 @@
+{
+  "name": "marpisco-profile",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.2",
+  "scripts": {
+    "render": "bun scripts/render.ts",
+    "banners": "bun scripts/banners.ts",
+    "preview": "bun scripts/preview.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}
