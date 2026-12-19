@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="228" viewBox="0 0 400 228" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="304" viewBox="0 0 400 304" role="img" aria-labelledby="t d">
 <title id="t">$ ls projects/</title>
 <desc id="d">Pinned projects with descriptions and stars</desc>
-<rect width="400" height="228" fill="#0b0d0c"/>
+<rect width="400" height="304" fill="#0b0d0c"/>
 <text x="24" y="38" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9"><tspan fill="#7ee787">$ </tspan>ls projects/</text>
 <g transform="translate(24 58)">
 <text x="0" y="12" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7ee787">ClassLink</text>
