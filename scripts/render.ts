@@ -7,7 +7,7 @@ import { renderStatsCard } from "./lib/cards/stats";
 import { renderWakaTimeCard } from "./lib/cards/wakatime";
 import { renderWhoamiCard, type WhoamiData } from "./lib/cards/whoami";
 import { fetchProfile, type ProfileData } from "./lib/github";
-import { PROFILE_LOGIN } from "./lib/profile";
+import { profileLogin } from "./lib/profile";
 import { CARD_FULL, CARD_HALF } from "./lib/svg";
 import { loadTokens, type Tokens } from "./lib/tokens";
 import { fetchWakaTime, type WakaTimeData } from "./lib/wakatime";
@@ -32,7 +32,7 @@ function cardHeight(svg: string): number {
   return cardSize(svg).height;
 }
 
-export type Deps = { profile: () => Promise<ProfileData>; wakatime: () => Promise<WakaTimeData>; tokens: Tokens };
+export type Deps = { profile: () => Promise<ProfileData>; wakatime: () => Promise<WakaTimeData>; tokens: Tokens; login?: string };
 
 export type RenderResult = {
   files: Record<string, string>;
@@ -53,7 +53,7 @@ export async function renderAll(deps: Deps): Promise<RenderResult> {
   const stats = (min: number) => renderStatsCard(profile, deps.tokens, min);
   const languages = (min: number) => renderLanguagesCard(profile.languages, deps.tokens, min);
   const wakatime = (min: number) => renderWakaTimeCard(waka, deps.tokens, min);
-  const projects = (min: number) => renderProjectsCard(profile.pinned, deps.tokens, PROFILE_LOGIN, min);
+  const projects = (min: number) => renderProjectsCard(profile.pinned, deps.tokens, deps.login ?? profileLogin(), min);
   // Wide rows: both cards of a row get the taller height, so the rows have no gaps.
   const rowHeight = (a: (min: number) => string, b: (min: number) => string) => Math.max(cardHeight(a(0)), cardHeight(b(0)));
   const firstRow = rowHeight(stats, languages);
@@ -107,6 +107,7 @@ async function main(argv: string[]): Promise<number> {
   const outIndex = argv.indexOf("--out");
   const out = outIndex >= 0 ? (argv[outIndex + 1] ?? DEFAULT_OUT) : DEFAULT_OUT;
   const tokens = loadTokens();
+  const login = profileLogin();
 
   let deps: Deps;
   if (offline) {
@@ -119,7 +120,8 @@ async function main(argv: string[]): Promise<number> {
     }
     deps = {
       tokens,
-      profile: () => fetchProfile(PROFILE_LOGIN, token, fetch, new Date()),
+      login,
+      profile: () => fetchProfile(login, token, fetch, new Date()),
       wakatime: () => fetchWakaTime(fetch),
     };
   }

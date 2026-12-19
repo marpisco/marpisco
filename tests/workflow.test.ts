@@ -13,7 +13,7 @@ test("runs on a schedule and by hand with write access to contents", () => {
 
 test("uses only the built-in token and no WakaTime key", () => {
   expect(workflow).toContain("secrets.GITHUB_TOKEN");
-  expect(workflow).not.toMatch(/WAKATIME|waka-readme/);
+  expect(workflow).not.toMatch(/WAKATIME_(TOKEN|API_KEY)|waka-readme/);
   const secrets = workflow.match(/secrets\.[A-Za-z_]+/g) ?? [];
   expect(secrets.every((s) => s === "secrets.GITHUB_TOKEN")).toBe(true);
 });
@@ -60,4 +60,8 @@ test("the committed profile SVGs exist and are well formed", () => {
     expect(existsSync(path)).toBe(true);
     assertWellFormedSvg(readFileSync(path, "utf8"));
   }
+});
+
+test("the stats API URL comes from an optional repository variable, never a secret", () => {
+  expect(workflow).toContain("WAKATIME_API_URL: ${{ vars.WAKATIME_API_URL }}");
 });

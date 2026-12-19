@@ -24,6 +24,8 @@ jobs:
         run: bun scripts/render.ts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional repository variable: URL of your own stats Worker. Empty uses the default.
+          WAKATIME_API_URL: ${{ vars.WAKATIME_API_URL }}
       - name: Commit changes
         run: |
           if [ -n "$(git status --porcelain assets)" ]; then
