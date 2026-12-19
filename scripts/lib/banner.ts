@@ -1,19 +1,25 @@
 import { FONT_FAMILY, PAD, escapeXml, maxChars, promptLine, truncate, wrapLines } from "./svg";
 import type { Tokens } from "./tokens";
 
-const WIDTH = 640;
-const TITLE_SIZE = 36;
-const DESCRIPTION_SIZE = 16;
-const DESCRIPTION_LINES = 2;
-const LINE = 24;
+export type BannerVariant = "wide" | "narrow";
+
+type Layout = { width: number; titleSize: number; descriptionSize: number; descriptionLines: number; line: number };
+
+/** Narrow is 400 px like the profile's narrow SVG, so GitHub shows it near 1:1 on a phone. */
+const LAYOUTS: Record<BannerVariant, Layout> = {
+  wide: { width: 640, titleSize: 36, descriptionSize: 16, descriptionLines: 2, line: 24 },
+  narrow: { width: 400, titleSize: 28, descriptionSize: 14, descriptionLines: 3, line: 22 },
+};
 
 /**
  * Repo banner in the website's look: a flat dark background, a green \`$ repo\` prompt line and a
- * \`# description\` comment line. No window chrome. 640 px wide so it stays readable when GitHub
- * shrinks it to a phone screen.
+ * \`# description\` comment line. No window chrome. The wide variant is 640 px; the narrow one is 400 px with
+ * larger relative text for phones.
  */
-export function bannerSvg(opts: { title: string; description: string; tokens: Tokens }): string {
+export function bannerSvg(opts: { title: string; description: string; tokens: Tokens; variant?: BannerVariant }): string {
   const t = opts.tokens;
+  const { width: WIDTH, titleSize: TITLE_SIZE, descriptionSize: DESCRIPTION_SIZE, descriptionLines: DESCRIPTION_LINES, line: LINE } =
+    LAYOUTS[opts.variant ?? "wide"];
   const title = truncate(opts.title, maxChars(WIDTH - PAD * 2, TITLE_SIZE) - 2);
   const lines = wrapLines(`# ${opts.description}`, maxChars(WIDTH - PAD * 2, DESCRIPTION_SIZE), DESCRIPTION_LINES);
   const titleY = PAD + TITLE_SIZE;

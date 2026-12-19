@@ -18,6 +18,14 @@ test("every description is non-empty and under 100 characters", () => {
   }
 });
 
+test("ensureReadmeBanner upgrades the old single-image line to the responsive picture", () => {
+  const old = "![design](.github/banner.svg)\n\n# Title\n";
+  const out = ensureReadmeBanner(old, "design");
+  expect(out).toBe(`${bannerReadmeLine("design")}\n\n# Title\n`);
+  expect(out).toContain('media="(max-width: 767px)" srcset=".github/banner-narrow.svg"');
+  expect(out).toContain('src=".github/banner.svg"');
+});
+
 test("ensureReadmeBanner prepends once and is idempotent", () => {
   const once = ensureReadmeBanner("# Title\n\ntext\n", "design");
   expect(once.startsWith(`${bannerReadmeLine("design")}\n\n# Title`)).toBe(true);
@@ -39,6 +47,9 @@ test("writeBanner writes bannerSvg output, creates .github and is well formed", 
   const svg = readFileSync(file, "utf8");
   expect(svg).toBe(bannerFor(entry));
   assertWellFormedSvg(svg);
+  const narrow = readFileSync(join(dir, ".github", "banner-narrow.svg"), "utf8");
+  expect(narrow).toBe(bannerFor(entry, "narrow"));
+  assertWellFormedSvg(narrow);
   expect(svg).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
 });
 
@@ -70,4 +81,23 @@ test("banner escapes title and description", () => {
   const svg = bannerSvg({ title: "a&b", description: "<c>", tokens });
   assertWellFormedSvg(svg);
   expect(plain(svg)).toContain("$ a&amp;b");
+});
+
+test("narrow banner is 400 px wide, wraps up to three lines and has no window chrome", () => {
+  const svg = bannerSvg({ title: "stats", description: BANNERS.find((b) => b.repo === "stats")!.description, tokens, variant: "narrow" });
+  assertWellFormedSvg(svg);
+  expect(svg).toContain('width="400"');
+  expect(svg).toContain('viewBox="0 0 400 ');
+  expect(plain(svg)).toContain("$ stats");
+  expect(plain(svg)).toContain("# Small API");
+  expect(svg).not.toContain("<circle");
+  expect(svg).not.toContain("stroke");
+  expect(svg).not.toContain("rx=");
+  expect(svg.match(/<rect/g)).toHaveLength(1);
+  const widths = [...svg.matchAll(/<text [^>]*>(.*?)<\/text>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, "").length * 14 * 0.6);
+  for (const w of widths) expect(w).toBeLessThanOrEqual(400 - 48 + 1);
+});
+
+test("wide banner stays 640 px wide by default", () => {
+  expect(bannerSvg({ title: "x", description: "y", tokens })).toContain('width="640"');
 });

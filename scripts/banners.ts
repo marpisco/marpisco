@@ -1,4 +1,4 @@
-import { bannerSvg } from "./lib/banner";
+import { bannerSvg, type BannerVariant } from "./lib/banner";
 import { loadTokens } from "./lib/tokens";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,29 +14,39 @@ export const BANNERS: readonly BannerEntry[] = [
   { repo: "marcopisco.com", description: "My personal website: terminal style, English and Portuguese" },
 ];
 
-const BANNER_PATH = ".github/banner.svg";
+const WIDE_PATH = ".github/banner.svg";
+const NARROW_PATH = ".github/banner-narrow.svg";
+const BANNER_FILES: Record<BannerVariant, string> = { wide: "banner.svg", narrow: "banner-narrow.svg" };
 
+/** Same switch as the profile README: narrow SVG below 768 px, wide above. */
 export function bannerReadmeLine(repo: string): string {
-  return `![${repo} banner](${BANNER_PATH})`;
+  return `<picture><source media="(max-width: 767px)" srcset="${NARROW_PATH}"><img src="${WIDE_PATH}" alt="${repo} banner"></picture>`;
 }
 
-/** Prepends the banner image unless the first non-empty line already is that image. */
+const OLD_BANNER_LINE = /^!\[[^\]]*\]\(\.github\/banner\.svg\)$/;
+
+/** Puts the responsive banner first: prepends it, or upgrades the old single-image line. Idempotent. */
 export function ensureReadmeBanner(readme: string, repo: string): string {
   const line = bannerReadmeLine(repo);
   const first = readme.split("\n").find((l) => l.trim() !== "");
   if (first?.trim() === line) return readme;
   const rest = readme.replace(/^\s*\n/, "");
+  if (first !== undefined && OLD_BANNER_LINE.test(first.trim())) {
+    return rest.replace(/^[^\n]*\n?/, `${line}\n`);
+  }
   return rest === "" ? `${line}\n` : `${line}\n\n${rest}`;
 }
 
-export function bannerFor(entry: BannerEntry): string {
-  return bannerSvg({ title: entry.repo, description: entry.description, tokens: loadTokens() });
+export function bannerFor(entry: BannerEntry, variant: BannerVariant = "wide"): string {
+  return bannerSvg({ title: entry.repo, description: entry.description, tokens: loadTokens(), variant });
 }
 
 export function writeBanner(repoDir: string, entry: BannerEntry): void {
   const dir = join(repoDir, ".github");
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "banner.svg"), bannerFor(entry));
+  for (const variant of Object.keys(BANNER_FILES) as BannerVariant[]) {
+    writeFileSync(join(dir, BANNER_FILES[variant]), bannerFor(entry, variant));
+  }
 }
 
 function main(argv: string[]): number {
@@ -53,6 +63,7 @@ function main(argv: string[]): number {
     if (previewDir) {
       mkdirSync(previewDir, { recursive: true });
       writeFileSync(join(previewDir, `${entry.repo}.svg`), bannerFor(entry));
+      writeFileSync(join(previewDir, `${entry.repo}-narrow.svg`), bannerFor(entry, "narrow"));
     }
     const dir = targets.get(entry.repo);
     if (dir === undefined) continue;
