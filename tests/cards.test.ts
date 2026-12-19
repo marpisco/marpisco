@@ -127,12 +127,12 @@ test("projects: null description, escaping, long name and empty list", () => {
 const widthOf = (svg: string) => Number(/<svg[^>]* width="(\d+)"/.exec(svg)?.[1]);
 const heightOf = (svg: string) => Number(/<svg[^>]* height="(\d+)"/.exec(svg)?.[1]);
 
-test("intrinsic widths: half cards 400, whoami 804 wide and 400 compact", () => {
+test("intrinsic widths: half cards 400, whoami 800 wide and 400 compact", () => {
   expect(widthOf(renderStatsCard(profile, tokens))).toBe(400);
   expect(widthOf(renderLanguagesCard(profile.languages, tokens))).toBe(400);
   expect(widthOf(renderWakaTimeCard(waka, tokens))).toBe(400);
   expect(widthOf(renderProjectsCard(profile.pinned, tokens))).toBe(400);
-  expect(widthOf(renderWhoamiCard(whoamiData, tokens))).toBe(804);
+  expect(widthOf(renderWhoamiCard(whoamiData, tokens))).toBe(800);
   expect(widthOf(renderWhoamiCard(whoamiData, tokens, "compact"))).toBe(400);
 });
 

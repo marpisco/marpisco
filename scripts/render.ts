@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { composeProfile, cardSize } from "./lib/compose";
 import { renderLanguagesCard } from "./lib/cards/languages";
 import { renderProjectsCard } from "./lib/cards/projects";
 import { renderStatsCard } from "./lib/cards/stats";
@@ -7,11 +8,11 @@ import { renderWakaTimeCard } from "./lib/cards/wakatime";
 import { renderWhoamiCard, type WhoamiData } from "./lib/cards/whoami";
 import { fetchProfile, type ProfileData } from "./lib/github";
 import { PROFILE_LOGIN } from "./lib/profile";
+import { CARD_FULL, CARD_HALF } from "./lib/svg";
 import { loadTokens, type Tokens } from "./lib/tokens";
 import { fetchWakaTime, type WakaTimeData } from "./lib/wakatime";
 
 const DEFAULT_OUT = "assets";
-const WAKATIME_FILE = "wakatime.svg";
 
 /** Static card text. Role and bio are Marco's wording (taken from the old README), confirmed at the gate. */
 export const PROFILE: WhoamiData = {
@@ -21,15 +22,21 @@ export const PROFILE: WhoamiData = {
   site: "marcopisco.com",
 };
 
+const WIDE_FILE = "profile-wide.svg";
+const NARROW_FILE = "profile-narrow.svg";
+const PROFILE_TITLE = "Marco Pisco's GitHub profile";
+const PROFILE_DESCRIPTION =
+  "whoami, GitHub stats, top languages by public repositories, WakaTime coding time and pinned projects";
+
 function cardHeight(svg: string): number {
-  return Number(/<svg[^>]* height="(\d+)"/.exec(svg)?.[1]);
+  return cardSize(svg).height;
 }
 
 export type Deps = { profile: () => Promise<ProfileData>; wakatime: () => Promise<WakaTimeData>; tokens: Tokens };
 
 export type RenderResult = {
   files: Record<string, string>;
-  /** Cards to write only when no file of that name exists yet (the "no data" state). */
+  /** Files to write only when no real data would be lost (the "no data" state of WakaTime). */
   placeholders: Record<string, string>;
   warnings: string[];
 };
@@ -43,25 +50,27 @@ export async function renderAll(deps: Deps): Promise<RenderResult> {
   } catch (error) {
     warnings.push(`wakatime card not refreshed: ${error instanceof Error ? error.message : String(error)}`);
   }
-  // README rows: stats + languages, wakatime + projects. Both cards of a row get the taller height.
-  const rowHeight = (a: (min: number) => string, b: (min: number) => string) => Math.max(cardHeight(a(0)), cardHeight(b(0)));
   const stats = (min: number) => renderStatsCard(profile, deps.tokens, min);
   const languages = (min: number) => renderLanguagesCard(profile.languages, deps.tokens, min);
   const wakatime = (min: number) => renderWakaTimeCard(waka, deps.tokens, min);
   const projects = (min: number) => renderProjectsCard(profile.pinned, deps.tokens, PROFILE_LOGIN, min);
+  // Wide rows: both cards of a row get the taller height, so the rows have no gaps.
+  const rowHeight = (a: (min: number) => string, b: (min: number) => string) => Math.max(cardHeight(a(0)), cardHeight(b(0)));
   const firstRow = rowHeight(stats, languages);
   const secondRow = rowHeight(wakatime, projects);
-  const files: Record<string, string> = {
-    "whoami.svg": renderWhoamiCard(PROFILE, deps.tokens),
-    "whoami-compact.svg": renderWhoamiCard(PROFILE, deps.tokens, "compact"),
-    "stats.svg": stats(firstRow),
-    "languages.svg": languages(firstRow),
-    "projects.svg": projects(secondRow),
+  const compose = (rows: string[][], width: number) =>
+    composeProfile({ rows, width, title: PROFILE_TITLE, description: PROFILE_DESCRIPTION, tokens: deps.tokens });
+  const rendered = {
+    [WIDE_FILE]: compose(
+      [[renderWhoamiCard(PROFILE, deps.tokens)], [stats(firstRow), languages(firstRow)], [wakatime(secondRow), projects(secondRow)]],
+      CARD_FULL,
+    ),
+    [NARROW_FILE]: compose(
+      [[renderWhoamiCard(PROFILE, deps.tokens, "compact")], [stats(0)], [languages(0)], [wakatime(0)], [projects(0)]],
+      CARD_HALF,
+    ),
   };
-  const placeholders: Record<string, string> = {};
-  if (waka === null) placeholders[WAKATIME_FILE] = wakatime(secondRow);
-  else files[WAKATIME_FILE] = wakatime(secondRow);
-  return { files, placeholders, warnings };
+  return waka === null ? { files: {}, placeholders: rendered, warnings } : { files: rendered, placeholders: {}, warnings };
 }
 
 export function writeChanged(dir: string, files: Record<string, string>): string[] {
@@ -76,7 +85,7 @@ export function writeChanged(dir: string, files: Record<string, string>): string
   return written;
 }
 
-/** The text every no-data card contains; an older no-data card may be replaced, real data never. */
+/** The text a no-data profile contains; an older no-data profile may be replaced, real data never. */
 const NO_DATA_MARKER = "no data yet";
 
 /** Placeholders to write: the file is missing or is itself an older placeholder. */

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { loadTokens } from "./lib/tokens";
 
 const PORT_DEFAULT = 4173;
-const CARDS = ["whoami", "stats", "languages", "wakatime", "projects"];
+const CARDS = ["profile-wide", "profile-narrow"];
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);

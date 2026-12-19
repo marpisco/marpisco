@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
+import { assertWellFormedSvg } from "./helpers/xml";
 
 const workflow = readFileSync(".github/workflows/cards.yml", "utf8");
 const readme = readFileSync("README.md", "utf8");
@@ -39,24 +40,24 @@ test("the README has no plain pinned-projects list below the cards", () => {
   expect(readme).toContain("rendered daily by a GitHub Action");
 });
 
-test("the README is responsive: no width attributes, a compact whoami for phones", () => {
+test("the README is one responsive picture: narrow SVG for phones, wide SVG otherwise", () => {
   expect(readme).not.toMatch(/<img [^>]*width=/);
-  expect(readme).toContain('<source media="(max-width: 767px)" srcset="assets/whoami-compact.svg">');
-  expect(readme).toContain("<picture>");
+  expect(readme).toContain('<source media="(max-width: 767px)" srcset="assets/profile-narrow.svg">');
+  expect(readme).toContain('<img src="assets/profile-wide.svg"');
+  expect(readme.match(/<picture>/g)).toHaveLength(1);
+  expect(readme.match(/<img /g)).toHaveLength(1);
 });
 
-test("each pair of half cards sits in one paragraph on one line so they sit side by side", () => {
-  const lines = readme.split("\n");
-  const withBoth = (a: string, b: string) => lines.filter((l) => l.includes(`assets/${a}.svg`) && l.includes(`assets/${b}.svg`));
-  expect(withBoth("stats", "languages")).toHaveLength(1);
-  expect(withBoth("wakatime", "projects")).toHaveLength(1);
-});
-
-test("the README starts with the whoami card, has no banner and uses real alt text on every card", () => {
-  expect(readme.trimStart().startsWith("<a href=\"https://marcopisco.com\"><picture>")).toBe(true);
+test("the README has no banner and the single image has real alt text", () => {
   expect(readme).not.toContain("banner");
   expect(existsSync(".github/banner.svg")).toBe(false);
-  const imgs = readme.match(/<img [^>]*>/g) ?? [];
-  expect(imgs).toHaveLength(5);
-  for (const tag of imgs) expect(tag).toMatch(/alt="[^"]{10,}"/);
+  expect(readme.match(/<img [^>]*>/)?.[0]).toMatch(/alt="[^"]{10,}"/);
+});
+
+test("the committed profile SVGs exist and are well formed", () => {
+  for (const name of ["profile-wide", "profile-narrow"]) {
+    const path = `assets/${name}.svg`;
+    expect(existsSync(path)).toBe(true);
+    assertWellFormedSvg(readFileSync(path, "utf8"));
+  }
 });

@@ -5,11 +5,11 @@ export const CHAR_WIDTH_EM = 0.6;
 
 /**
  * Intrinsic card sizes. GitHub applies max-width: 100% to images, so on a phone a card shrinks to the
- * screen width (400 is close to it, text stays readable) and on desktop two half cards plus a gap fit
+ * screen width (400 is close to it, text stays readable) and on desktop two half cards side by side fit
  * the README column (about 800-900 px).
  */
 export const CARD_HALF = 400;
-export const CARD_FULL = 804;
+export const CARD_FULL = CARD_HALF * 2;
 
 /** Space the `$ command` prompt line takes above the content. */
 export const HEADER_HEIGHT = 34;
