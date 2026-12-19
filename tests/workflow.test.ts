@@ -1,0 +1,41 @@
+import { expect, test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
+
+const workflow = readFileSync(".github/workflows/cards.yml", "utf8");
+const readme = readFileSync("README.md", "utf8");
+
+test("runs on a schedule and by hand with write access to contents", () => {
+  expect(workflow).toContain("schedule:");
+  expect(workflow).toContain("workflow_dispatch:");
+  expect(workflow).toContain("contents: write");
+});
+
+test("uses only the built-in token and no WakaTime key", () => {
+  expect(workflow).toContain("secrets.GITHUB_TOKEN");
+  expect(workflow).not.toMatch(/WAKATIME|waka-readme/);
+  const secrets = workflow.match(/secrets\.[A-Za-z_]+/g) ?? [];
+  expect(secrets.every((s) => s === "secrets.GITHUB_TOKEN")).toBe(true);
+});
+
+test("commits only when the assets changed", () => {
+  expect(workflow).toContain("git status --porcelain assets");
+  expect(workflow).toContain("chore(cards): refresh profile cards");
+});
+
+test("does not install the private design package", () => {
+  expect(workflow).not.toContain("bun install");
+});
+
+test("the old waka-readme workflow is gone and the README has no third-party cards", () => {
+  expect(existsSync(".github/workflows/waka-readme.yaml")).toBe(false);
+  expect(readme).not.toContain("streak-stats.demolab.com");
+  expect(readme).not.toContain("wakatime.com/badge");
+  expect(readme).not.toContain("START_SECTION");
+});
+
+test("the README opens with the banner and uses real alt text on every card", () => {
+  expect(readme.trimStart().startsWith("![marpisco banner](.github/banner.svg)")).toBe(true);
+  const imgs = readme.match(/<img [^>]*>/g) ?? [];
+  expect(imgs).toHaveLength(5);
+  for (const tag of imgs) expect(tag).toMatch(/alt="[^"]{10,}"/);
+});
