@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { renderLanguagesCard } from "../scripts/lib/cards/languages";
-import { renderProjectsCard } from "../scripts/lib/cards/projects";
+import { EXTERNAL_COLOR, renderProjectsCard } from "../scripts/lib/cards/projects";
 import { renderStatsCard } from "../scripts/lib/cards/stats";
 import { renderWakaTimeCard } from "../scripts/lib/cards/wakatime";
 import { renderWhoamiCard } from "../scripts/lib/cards/whoami";
@@ -50,7 +50,7 @@ for (const [name, command, render] of cards) {
   test(`${name}: well formed, titled, deterministic, inside its frame`, () => {
     const svg = render();
     assertWellFormedSvg(svg);
-    expect(svg).toContain(`$ ${command}`);
+    expect(svg.replace(/<[^>]+>/g, "")).toContain(`$ ${command}`);
     expect(render()).toBe(svg);
     expect(svg).not.toContain("null");
     expect(svg).not.toContain("undefined");
@@ -109,7 +109,7 @@ test("wakatime shows the week total, the all time start and Other by name", () =
 test("wakatime without data renders the no data state", () => {
   const svg = renderWakaTimeCard(null, tokens);
   assertWellFormedSvg(svg);
-  expect(svg).toContain("$ wakatime");
+  expect(svg.replace(/<[^>]+>/g, "")).toContain("$ wakatime");
   expect(svg).toContain("no data yet");
 });
 
@@ -143,7 +143,7 @@ test("every text is at least 13 SVG units so it stays readable when scaled to a 
 });
 
 test("compact whoami wraps the bio on more lines than the wide one", () => {
-  const lines = (svg: string) => svg.split("\n").filter((l) => l.includes(tokens.text) && l.includes("<text")).length;
+  const lines = (svg: string) => svg.split("\n").filter((l) => l.includes(tokens.text) && l.includes("<text") && !l.includes("<tspan")).length;
   expect(lines(renderWhoamiCard(whoamiData, tokens, "compact"))).toBeGreaterThan(lines(renderWhoamiCard(whoamiData, tokens)));
   expect(lines(renderWhoamiCard({ ...whoamiData, bio: "word ".repeat(200) }, tokens, "compact"))).toBeLessThanOrEqual(4);
 });
@@ -156,4 +156,41 @@ test("heights follow the content", () => {
   expect(heightOf(renderWakaTimeCard(null, tokens))).toBeLessThan(130);
   expect(heightOf(renderLanguagesCard([], tokens))).toBeLessThan(130);
   expect(heightOf(renderWakaTimeCard(waka, tokens))).toBeGreaterThan(heightOf(renderWakaTimeCard({ ...waka, lastWeek: { ...waka.lastWeek, languages: [] } }, tokens)));
+});
+
+test("no card has window chrome", () => {
+  for (const [, , render] of cards) {
+    const svg = render();
+    expect(svg).not.toContain("<circle cx=\"24\"");
+    expect(svg).not.toContain(tokens.surface);
+    expect(svg).not.toMatch(/<rect[^>]*stroke=/);
+    expect(svg).not.toMatch(/<rect x="0.5"/);
+  }
+});
+
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+test("external pinned repos show owner/name in a darker green that passes AA; own repos are unchanged", () => {
+  const own = { ...profile.pinned[0]!, owner: "marpisco", name: "mine" };
+  const external = { ...profile.pinned[0]!, owner: "someone", name: "theirs" };
+  const svg = renderProjectsCard([own, external], tokens);
+  assertWellFormedSvg(svg);
+  expect(svg).toContain(">someone/theirs<");
+  expect(svg).toContain(">mine<");
+  expect(svg).not.toContain("marpisco/mine");
+  const fillOf = (name: string) => new RegExp(`fill="(#[0-9a-f]{6})">${name}<`).exec(svg)?.[1];
+  expect(fillOf("mine")).toBe(tokens.accent);
+  expect(fillOf("someone/theirs")).toBe(EXTERNAL_COLOR);
+  expect(luminance(EXTERNAL_COLOR)).toBeLessThan(luminance(tokens.accent));
+  expect(contrast(EXTERNAL_COLOR, tokens.bg)).toBeGreaterThanOrEqual(4.5);
 });

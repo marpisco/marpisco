@@ -1,3 +1,4 @@
+import { PROFILE_LOGIN } from "../profile";
 import { compactNumber } from "../format";
 import type { PinnedRepo } from "../github";
 import { CARD_HALF, cardFrame, contentWidth, frameHeight, maxChars, safeColor, textRow, truncate } from "../svg";
@@ -7,9 +8,12 @@ const ROW = 37;
 const SMALL = 13;
 const DOT_INDENT = 16;
 const STARS_RESERVED = 8;
+
+/** Darker green for projects owned by someone else (about 8:1 on the card background, passes AA). */
+export const EXTERNAL_COLOR = "#3fb950";
 const MAX_ROWS = 6;
 
-export function renderProjectsCard(pinned: readonly PinnedRepo[], tokens: Tokens): string {
+export function renderProjectsCard(pinned: readonly PinnedRepo[], tokens: Tokens, profileLogin: string = PROFILE_LOGIN): string {
   const width = contentWidth(CARD_HALF);
   const shown = pinned.slice(0, MAX_ROWS);
   const body =
@@ -18,11 +22,13 @@ export function renderProjectsCard(pinned: readonly PinnedRepo[], tokens: Tokens
       : shown
           .map((repo, i) => {
             const y = i * ROW + 12;
+            const external = repo.owner.toLowerCase() !== profileLogin.toLowerCase();
+            const name = external ? `${repo.owner}/${repo.name}` : repo.name;
             const stars = `★ ${compactNumber(repo.stars)}`;
             const dot = repo.language === null ? "" : `<circle cx="5" cy="${y + 13}" r="4" fill="${safeColor(repo.languageColor, tokens.subtle)}"/>`;
             const missing = repo.description === null || repo.description.trim() === "";
             return [
-              textRow({ x: 0, y, text: truncate(repo.name, maxChars(width) - STARS_RESERVED), fill: tokens.accent }),
+              textRow({ x: 0, y, text: truncate(name, maxChars(width) - STARS_RESERVED), fill: external ? EXTERNAL_COLOR : tokens.accent }),
               textRow({ x: width, y, text: stars, fill: tokens.date, anchor: "end" }),
               dot,
               textRow({

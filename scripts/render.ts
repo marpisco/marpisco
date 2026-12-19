@@ -6,10 +6,10 @@ import { renderStatsCard } from "./lib/cards/stats";
 import { renderWakaTimeCard } from "./lib/cards/wakatime";
 import { renderWhoamiCard, type WhoamiData } from "./lib/cards/whoami";
 import { fetchProfile, type ProfileData } from "./lib/github";
+import { PROFILE_LOGIN } from "./lib/profile";
 import { loadTokens, type Tokens } from "./lib/tokens";
 import { fetchWakaTime, type WakaTimeData } from "./lib/wakatime";
 
-const GITHUB_LOGIN = "marpisco";
 const DEFAULT_OUT = "assets";
 const WAKATIME_FILE = "wakatime.svg";
 
@@ -96,7 +96,7 @@ async function main(argv: string[]): Promise<number> {
     }
     deps = {
       tokens,
-      profile: () => fetchProfile(GITHUB_LOGIN, token, fetch, new Date()),
+      profile: () => fetchProfile(PROFILE_LOGIN, token, fetch, new Date()),
       wakatime: () => fetchWakaTime(fetch),
     };
   }

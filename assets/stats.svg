@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="290" viewBox="0 0 400 290" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="284" viewBox="0 0 400 284" role="img" aria-labelledby="t d">
 <title id="t">$ gh stats</title>
 <desc id="d">GitHub stats: repositories, stars, followers, contributions and streaks</desc>
-<rect x="0.5" y="0.5" width="399" height="289" rx="8" fill="#161a17" stroke="#2f3630"/>
-<path d="M1 39.5H399" stroke="#2f3630"/>
-<circle cx="24" cy="20" r="6" fill="#6b736b"/><circle cx="46" cy="20" r="6" fill="#6b736b"/><circle cx="68" cy="20" r="6" fill="#6b736b"/>
-<text x="92" y="25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7ee787">$ gh stats</text>
-<g transform="translate(24 64)">
+<rect width="400" height="284" fill="#0b0d0c"/>
+<text x="24" y="38" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9"><tspan fill="#7ee787">$ </tspan>gh stats</text>
+<g transform="translate(24 58)">
 <text x="0" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9aa39a">public repos</text>
 <text x="352" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#f0f3f0">17</text>
 <text x="0" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9aa39a">stars</text>

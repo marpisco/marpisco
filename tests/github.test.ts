@@ -27,8 +27,8 @@ function fakeGithub(opts: { active?: string[]; pages?: number; user?: object } =
         user: {
           name: "Marco", bio: "bio", createdAt: "2024-03-05T10:00:00Z", followers: { totalCount: 7 },
           pinnedItems: { nodes: [
-            { name: "full", description: "d", stargazerCount: 3, url: "u1", primaryLanguage: { name: "C#", color: "#178600" } },
-            { name: "bare", description: null, stargazerCount: 0, url: "u2", primaryLanguage: null },
+            { name: "full", owner: { login: "marpisco" }, description: "d", stargazerCount: 3, url: "u1", primaryLanguage: { name: "C#", color: "#178600" } },
+            { name: "bare", owner: { login: "other" }, description: null, stargazerCount: 0, url: "u2", primaryLanguage: null },
           ] },
         },
       };
@@ -111,7 +111,8 @@ test("fetchProfile passes all days to computeStreaks with today = now's UTC date
 test("pinned item with null description and null primaryLanguage maps to null fields", async () => {
   const { fetchImpl } = fakeGithub();
   const profile = await fetchProfile("marpisco", "tok", fetchImpl, NOW);
-  expect(profile.pinned[1]).toEqual({ name: "bare", description: null, stars: 0, language: null, languageColor: null, url: "u2" });
+  expect(profile.pinned[0]?.owner).toBe("marpisco");
+  expect(profile.pinned[1]).toEqual({ name: "bare", owner: "other", description: null, stars: 0, language: null, languageColor: null, url: "u2" });
   expect(profile.followers).toBe(7);
   expect(profile.name).toBe("Marco");
 });

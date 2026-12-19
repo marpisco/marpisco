@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test";
-import { bannerSvg } from "@marpisco/design";
 import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BANNERS, bannerReadmeLine, ensureReadmeBanner, writeBanner } from "../scripts/banners";
+import { BANNERS, bannerFor, bannerReadmeLine, ensureReadmeBanner, writeBanner } from "../scripts/banners";
+import { bannerSvg } from "../scripts/lib/banner";
+import { loadTokens } from "../scripts/lib/tokens";
 import { assertWellFormedSvg } from "./helpers/xml";
 
 test("BANNERS has the five repos exactly once (the profile repo has no banner)", () => {
@@ -36,7 +37,37 @@ test("writeBanner writes bannerSvg output, creates .github and is well formed", 
   const file = join(dir, ".github", "banner.svg");
   expect(existsSync(file)).toBe(true);
   const svg = readFileSync(file, "utf8");
-  expect(svg).toBe(bannerSvg({ title: entry.repo, description: entry.description }));
+  expect(svg).toBe(bannerFor(entry));
   assertWellFormedSvg(svg);
   expect(svg).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
+});
+
+const tokens = loadTokens();
+const plain = (svg: string) => svg.replace(/<[^>]+>/g, "");
+
+test("banner is a flat terminal prompt line plus a comment line, with no window chrome", () => {
+  const svg = bannerSvg({ title: "design", description: "Shared design", tokens });
+  assertWellFormedSvg(svg);
+  expect(plain(svg)).toContain("$ design");
+  expect(plain(svg)).toContain("# Shared design");
+  expect(svg).toContain(tokens.bg);
+  expect(svg).not.toContain("<circle");
+  expect(svg).not.toContain("<path");
+  expect(svg).not.toContain("stroke");
+  expect(svg).not.toContain("rx=");
+  expect(svg.match(/<rect/g)).toHaveLength(1);
+});
+
+test("banner wraps a long description and grows taller, never exceeding its width", () => {
+  const short = bannerSvg({ title: "x", description: "short", tokens });
+  const long = bannerSvg({ title: "x", description: "word ".repeat(40), tokens });
+  const h = (svg: string) => Number(/ height="(\d+)"/.exec(svg)?.[1]);
+  expect(h(long)).toBeGreaterThan(h(short));
+  assertWellFormedSvg(long);
+});
+
+test("banner escapes title and description", () => {
+  const svg = bannerSvg({ title: "a&b", description: "<c>", tokens });
+  assertWellFormedSvg(svg);
+  expect(plain(svg)).toContain("$ a&amp;b");
 });

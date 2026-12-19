@@ -23,22 +23,34 @@ test("maxChars follows the 0.6 em character width", () => {
   expect(maxChars(300, 10)).toBe(50);
 });
 
-test("cardFrame is a well formed svg with the surface, accent and prompt title", () => {
+const plain = (svg: string) => svg.replace(/<[^>]+>/g, "");
+
+test("cardFrame is a well formed svg with a flat bg, an accent prompt and the title", () => {
   const svg = frame("whoami");
   assertWellFormedSvg(svg);
   expect(svg).toContain('width="495"');
   expect(svg).toContain('viewBox="0 0 495 200"');
-  expect(svg).toContain(tokens.surface);
+  expect(svg).toContain(tokens.bg);
   expect(svg).toContain(tokens.accent);
-  expect(svg).toContain("$ whoami");
+  expect(plain(svg)).toContain("$ whoami");
   expect(svg).toContain("<title");
   expect(svg).toContain("<desc");
+});
+
+test("cardFrame has no window chrome: no dots, no title bar line, no border, no rounded frame", () => {
+  const svg = frame("whoami");
+  expect(svg).not.toContain("<circle");
+  expect(svg).not.toContain("<path");
+  expect(svg).not.toContain("stroke");
+  expect(svg).not.toContain("rx=");
+  expect(svg).not.toContain(tokens.surface);
+  expect(svg.match(/<rect/g)).toHaveLength(1);
 });
 
 test("cardFrame escapes the title and has no timestamp", () => {
   const svg = frame("<&>");
   assertWellFormedSvg(svg);
-  expect(svg).toContain("$ &lt;&amp;&gt;");
+  expect(plain(svg)).toContain("$ &lt;&amp;&gt;");
   expect(svg).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
 });
 

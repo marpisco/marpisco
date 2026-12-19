@@ -1,14 +1,11 @@
-import { bannerSvg } from "@marpisco/design";
+import { bannerSvg } from "./lib/banner";
+import { loadTokens } from "./lib/tokens";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 export type BannerEntry = { repo: string; description: string };
 
-/**
- * The one table of banner texts. `bannerSvg` prefixes the title with `marpisco/` in the window bar and
- * prints it after the prompt, so `repo` is passed as the title as it is. Descriptions match each
- * repo's GitHub description. The profile repo has no banner: its README starts with the whoami card.
- */
+/** The one table of banner texts (descriptions should match each repo's GitHub description). The profile repo has no banner. */
 export const BANNERS: readonly BannerEntry[] = [
   { repo: "design", description: "Shared terminal-style design: tokens, CSS and helpers for marpisco sites" },
   { repo: "auth", description: "Sign-in for marpisco apps: passkeys and OIDC on Cloudflare Workers" },
@@ -33,7 +30,7 @@ export function ensureReadmeBanner(readme: string, repo: string): string {
 }
 
 export function bannerFor(entry: BannerEntry): string {
-  return bannerSvg({ title: entry.repo, description: entry.description });
+  return bannerSvg({ title: entry.repo, description: entry.description, tokens: loadTokens() });
 }
 
 export function writeBanner(repoDir: string, entry: BannerEntry): void {

@@ -2,6 +2,8 @@ import { computeStreaks, type Day } from "./streaks";
 
 export type PinnedRepo = {
   name: string;
+  /** Login of the repo owner; differs from the profile login for projects owned by someone else. */
+  owner: string;
   description: string | null;
   stars: number;
   language: string | null;
@@ -69,7 +71,7 @@ export function languagesByRepo(
 
 const USER_QUERY = `query($login: String!) { user(login: $login) {
   name bio followers { totalCount } createdAt
-  pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { name description stargazerCount url primaryLanguage { name color } } } }
+  pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { name owner { login } description stargazerCount url primaryLanguage { name color } } } }
 } }`;
 
 const REPOS_QUERY = `query($login: String!, $after: String) { user(login: $login) {
@@ -95,6 +97,7 @@ type UserResponse = {
     pinnedItems: {
       nodes: {
         name: string;
+        owner: { login: string };
         description: string | null;
         stargazerCount: number;
         url: string;
@@ -169,6 +172,7 @@ export async function fetchProfile(login: string, token: string, fetchImpl: type
     languages: languagesByRepo(repos, TOP_LANGUAGES),
     pinned: user.pinnedItems.nodes.map((n) => ({
       name: n.name,
+      owner: n.owner.login,
       description: n.description,
       stars: n.stargazerCount,
       language: n.primaryLanguage?.name ?? null,

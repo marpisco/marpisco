@@ -11,7 +11,8 @@ export const CHAR_WIDTH_EM = 0.6;
 export const CARD_HALF = 400;
 export const CARD_FULL = 804;
 
-export const BAR_HEIGHT = 40;
+/** Space the `$ command` prompt line takes above the content. */
+export const HEADER_HEIGHT = 34;
 export const PAD = 24;
 export const ROW_HEIGHT = 26;
 export const FONT_SIZE = 13;
@@ -42,7 +43,7 @@ export function maxChars(widthPx: number, size: number = FONT_SIZE): number {
 
 /** Total card height for content that ends `contentBottom` px below the content origin. */
 export function frameHeight(contentBottom: number): number {
-  return BAR_HEIGHT + PAD + contentBottom + PAD;
+  return PAD + HEADER_HEIGHT + contentBottom + PAD;
 }
 
 export function contentWidth(width: number): number {
@@ -73,9 +74,16 @@ export function barRow(opts: { x: number; y: number; width: number; percent: num
   return `${track}<rect x="${opts.x}" y="${opts.y}" width="${filled}" height="${TRACK_HEIGHT}" rx="4" fill="${opts.fill}"/>`;
 }
 
+/** The website's section header: a green `$` and the command, in the card's text color. */
+export function promptLine(opts: { x: number; y: number; command: string; size: number; weight?: number; tokens: Tokens }): string {
+  const weight = opts.weight === undefined ? "" : ` font-weight="${opts.weight}"`;
+  return `<text x="${opts.x}" y="${opts.y}" font-family="${FONT_FAMILY}" font-size="${opts.size}"${weight} fill="${opts.tokens.text}"><tspan fill="${opts.tokens.accent}">$ </tspan>${escapeXml(opts.command)}</text>`;
+}
+
 /**
- * Terminal window around `body`. Body coordinates start at the content origin (below the title bar,
- * inside the padding). No timestamps: the same input always gives the same bytes.
+ * One section of the website as an image: a flat dark background (needed on GitHub's light theme), a
+ * `$ command` prompt line and `body` below it. No window chrome, border or title bar. Body
+ * coordinates start at the content origin. No timestamps: the same input always gives the same bytes.
  */
 export function cardFrame(opts: {
   title: string;
@@ -88,15 +96,12 @@ export function cardFrame(opts: {
   const { width, height, tokens: t } = opts;
   const title = escapeXml(opts.title);
   const description = escapeXml(opts.description);
-  const dot = (cx: number) => `<circle cx="${cx}" cy="${BAR_HEIGHT / 2}" r="6" fill="${t.muted}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="t d">
 <title id="t">$ ${title}</title>
 <desc id="d">${description}</desc>
-<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="8" fill="${t.surface}" stroke="${t.border}"/>
-<path d="M1 ${BAR_HEIGHT - 0.5}H${width - 1}" stroke="${t.border}"/>
-${dot(24)}${dot(46)}${dot(68)}
-${textRow({ x: 92, y: BAR_HEIGHT / 2 + 5, text: `$ ${opts.title}`, fill: t.accent, size: TITLE_SIZE })}
-<g transform="translate(${PAD} ${BAR_HEIGHT + PAD})">
+<rect width="${width}" height="${height}" fill="${t.bg}"/>
+${promptLine({ x: PAD, y: PAD + 14, command: opts.title, size: TITLE_SIZE, tokens: t })}
+<g transform="translate(${PAD} ${PAD + HEADER_HEIGHT})">
 ${opts.body}
 </g>
 </svg>
