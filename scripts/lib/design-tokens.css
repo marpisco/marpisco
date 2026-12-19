@@ -1,0 +1,19 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0c;
+  --text: #c9d1c9;
+  --heading: #f0f3f0;
+  --muted: #6b736b;
+  --subtle: #9aa39a;
+  --accent: #7ee787;
+  --accent-hover: #b6f5bd;
+  --date: #e3b341;
+  --stack: #8fb8ff;
+  --danger: #ff7b72;
+  --surface: #161a17;
+  --border: #2f3630;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --focus-ring: 1px dashed var(--accent);
+  --focus-offset: 3px;
+}
