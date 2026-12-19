@@ -20,10 +20,10 @@ const BANNER_FILES: Record<BannerVariant, string> = { wide: "banner.svg", narrow
 
 /** Same switch as the profile README: narrow SVG below 768 px, wide above. */
 export function bannerReadmeLine(repo: string): string {
-  return `<picture><source media="(max-width: 767px)" srcset="${NARROW_PATH}"><img src="${WIDE_PATH}" alt="${repo} banner"></picture>`;
+  return `<picture><source media="(max-width: 767px)" srcset="${NARROW_PATH}"><img src="${WIDE_PATH}" alt="${repo} banner" width="100%"></picture>`;
 }
 
-const OLD_BANNER_LINE = /^!\[[^\]]*\]\(\.github\/banner\.svg\)$/;
+const OLD_BANNER_LINE = /^(!\[[^\]]*\]\(\.github\/banner\.svg\)|<picture><source media="\(max-width: 767px\)" srcset="\.github\/banner-narrow\.svg">.*<\/picture>)$/;
 
 /** Puts the responsive banner first: prepends it, or upgrades the old single-image line. Idempotent. */
 export function ensureReadmeBanner(readme: string, repo: string): string {

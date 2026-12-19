@@ -24,6 +24,12 @@ test("ensureReadmeBanner upgrades the old single-image line to the responsive pi
   expect(out).toBe(`${bannerReadmeLine("design")}\n\n# Title\n`);
   expect(out).toContain('media="(max-width: 767px)" srcset=".github/banner-narrow.svg"');
   expect(out).toContain('src=".github/banner.svg"');
+  expect(out).toContain('width="100%"');
+});
+
+test("ensureReadmeBanner replaces an earlier picture line without a width", () => {
+  const prev = '<picture><source media="(max-width: 767px)" srcset=".github/banner-narrow.svg"><img src=".github/banner.svg" alt="x banner"></picture>\n\n# T\n';
+  expect(ensureReadmeBanner(prev, "x")).toBe(`${bannerReadmeLine("x")}\n\n# T\n`);
 });
 
 test("ensureReadmeBanner prepends once and is idempotent", () => {
@@ -98,6 +104,6 @@ test("narrow banner is 400 px wide, wraps up to three lines and has no window ch
   for (const w of widths) expect(w).toBeLessThanOrEqual(400 - 48 + 1);
 });
 
-test("wide banner stays 640 px wide by default", () => {
-  expect(bannerSvg({ title: "x", description: "y", tokens })).toContain('width="640"');
+test("wide banner is 888 px wide by default", () => {
+  expect(bannerSvg({ title: "x", description: "y", tokens })).toContain('width="888"');
 });

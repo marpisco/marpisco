@@ -7,13 +7,13 @@ type Layout = { width: number; titleSize: number; descriptionSize: number; descr
 
 /** Narrow is 400 px like the profile's narrow SVG, so GitHub shows it near 1:1 on a phone. */
 const LAYOUTS: Record<BannerVariant, Layout> = {
-  wide: { width: 640, titleSize: 36, descriptionSize: 16, descriptionLines: 2, line: 24 },
+  wide: { width: 888, titleSize: 36, descriptionSize: 16, descriptionLines: 2, line: 24 },
   narrow: { width: 400, titleSize: 28, descriptionSize: 14, descriptionLines: 3, line: 22 },
 };
 
 /**
  * Repo banner in the website's look: a flat dark background, a green \`$ repo\` prompt line and a
- * \`# description\` comment line. No window chrome. The wide variant is 640 px; the narrow one is 400 px with
+ * \`# description\` comment line. No window chrome. The wide variant is 888 px (GitHub's README column); the narrow one is 400 px with
  * larger relative text for phones.
  */
 export function bannerSvg(opts: { title: string; description: string; tokens: Tokens; variant?: BannerVariant }): string {
