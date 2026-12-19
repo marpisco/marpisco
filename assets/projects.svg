@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="312" viewBox="0 0 495 312" role="img" aria-labelledby="t d">
+<title id="t">$ ls projects/</title>
+<desc id="d">Pinned projects with descriptions and stars</desc>
+<rect x="0.5" y="0.5" width="494" height="311" rx="8" fill="#161a17" stroke="#2f3630"/>
+<path d="M1 39.5H494" stroke="#2f3630"/>
+<circle cx="24" cy="20" r="6" fill="#6b736b"/><circle cx="46" cy="20" r="6" fill="#6b736b"/><circle cx="68" cy="20" r="6" fill="#6b736b"/>
+<text x="92" y="25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7ee787">$ ls projects/</text>
+<g transform="translate(24 64)">
+<text x="0" y="12" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7ee787">ClassLink</text>
+<text x="447" y="12" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#e3b341">★ 2</text>
+<circle cx="5" cy="25" r="4" fill="#4F5D95"/>
+<text x="16" y="29" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9aa39a">Projeto PAP para a Reserva de Salas</text>
+<text x="0" y="49" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7ee787">AntiStreamingBot</text>
+<text x="447" y="49" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#e3b341">★ 1</text>
+<circle cx="5" cy="62" r="4" fill="#3572A5"/>
+<text x="16" y="66" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9aa39a">Python application that disconnects users from Discord Voi…</text>
+<text x="0" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7ee787">GIAEConnect</text>
+<text x="447" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#e3b341">★ 3</text>
+<circle cx="5" cy="99" r="4" fill="#4F5D95"/>
+<text x="16" y="103" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9aa39a">This PHP class provides an unofficial API for the GIAE pla…</text>
+<text x="0" y="123" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7ee787">win7tools</text>
+<text x="447" y="123" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#e3b341">★ 1</text>
+<circle cx="5" cy="136" r="4" fill="#e34c26"/>
+<text x="16" y="140" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9aa39a">Website for IE6 for Windows 7</text>
+</g>
+</svg>

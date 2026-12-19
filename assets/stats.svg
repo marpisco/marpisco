@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="312" viewBox="0 0 495 312" role="img" aria-labelledby="t d">
+<title id="t">$ gh stats</title>
+<desc id="d">GitHub stats: repositories, stars, followers, contributions and streaks</desc>
+<rect x="0.5" y="0.5" width="494" height="311" rx="8" fill="#161a17" stroke="#2f3630"/>
+<path d="M1 39.5H494" stroke="#2f3630"/>
+<circle cx="24" cy="20" r="6" fill="#6b736b"/><circle cx="46" cy="20" r="6" fill="#6b736b"/><circle cx="68" cy="20" r="6" fill="#6b736b"/>
+<text x="92" y="25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7ee787">$ gh stats</text>
+<g transform="translate(24 64)">
+<text x="0" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#9aa39a">public repos</text>
+<text x="447" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#f0f3f0">17</text>
+<text x="0" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#9aa39a">stars</text>
+<text x="447" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#e3b341">14</text>
+<text x="0" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#9aa39a">followers</text>
+<text x="447" y="86" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#f0f3f0">10</text>
+<text x="0" y="122" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#9aa39a">contributions this year</text>
+<text x="447" y="122" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#f0f3f0">2.5k</text>
+<text x="0" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#9aa39a">current streak</text>
+<text x="447" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#7ee787">3</text>
+<text x="0" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#9aa39a">longest streak</text>
+<text x="447" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end" fill="#7ee787">26</text>
+</g>
+</svg>
