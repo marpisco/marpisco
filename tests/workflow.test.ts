@@ -45,6 +45,13 @@ test("the README is responsive: no width attributes, a compact whoami for phones
   expect(readme).toContain("<picture>");
 });
 
+test("each pair of half cards sits in one paragraph on one line so they sit side by side", () => {
+  const lines = readme.split("\n");
+  const withBoth = (a: string, b: string) => lines.filter((l) => l.includes(`assets/${a}.svg`) && l.includes(`assets/${b}.svg`));
+  expect(withBoth("stats", "languages")).toHaveLength(1);
+  expect(withBoth("wakatime", "projects")).toHaveLength(1);
+});
+
 test("the README starts with the whoami card, has no banner and uses real alt text on every card", () => {
   expect(readme.trimStart().startsWith("<a href=\"https://marcopisco.com\"><picture>")).toBe(true);
   expect(readme).not.toContain("banner");

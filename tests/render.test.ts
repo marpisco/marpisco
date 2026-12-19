@@ -80,3 +80,17 @@ test("placeholders replace a missing file or an older placeholder, never real da
   writeFileSync(join(dir, "wakatime.svg"), "<svg>22h 18m</svg>");
   expect(usablePlaceholders(dir, placeholders)).toEqual({});
 });
+
+test("cards in the same README row share one height (the taller one's)", async () => {
+  const { files } = await renderAll(deps());
+  const h = (name: string) => Number(/ height="(\d+)"/.exec(files[name] ?? "")?.[1]);
+  expect(h("stats.svg")).toBe(h("languages.svg"));
+  expect(h("wakatime.svg")).toBe(h("projects.svg"));
+  expect(h("stats.svg")).not.toBe(h("projects.svg"));
+});
+
+test("a placeholder wakatime card also matches the height of its neighbour", async () => {
+  const { files, placeholders } = await renderAll(deps({ wakatime: async () => { throw new Error("503"); } }));
+  const h = (svg: string) => Number(/ height="(\d+)"/.exec(svg)?.[1]);
+  expect(h(placeholders["wakatime.svg"]!)).toBe(h(files["projects.svg"]!));
+});

@@ -13,7 +13,7 @@ const STARS_RESERVED = 8;
 export const EXTERNAL_COLOR = "#3fb950";
 const MAX_ROWS = 6;
 
-export function renderProjectsCard(pinned: readonly PinnedRepo[], tokens: Tokens, profileLogin: string = PROFILE_LOGIN): string {
+export function renderProjectsCard(pinned: readonly PinnedRepo[], tokens: Tokens, profileLogin: string = PROFILE_LOGIN, minHeight = 0): string {
   const width = contentWidth(CARD_HALF);
   const shown = pinned.slice(0, MAX_ROWS);
   const body =
@@ -46,6 +46,7 @@ export function renderProjectsCard(pinned: readonly PinnedRepo[], tokens: Tokens
   return cardFrame({
     title: "ls projects/",
     width: CARD_HALF,
+    minHeight,
     height: frameHeight(shown.length === 0 ? 20 : (shown.length - 1) * ROW + 12 + 17 + 6),
     body,
     tokens,

@@ -21,6 +21,10 @@ export const PROFILE: WhoamiData = {
   site: "marcopisco.com",
 };
 
+function cardHeight(svg: string): number {
+  return Number(/<svg[^>]* height="(\d+)"/.exec(svg)?.[1]);
+}
+
 export type Deps = { profile: () => Promise<ProfileData>; wakatime: () => Promise<WakaTimeData>; tokens: Tokens };
 
 export type RenderResult = {
@@ -32,21 +36,31 @@ export type RenderResult = {
 
 export async function renderAll(deps: Deps): Promise<RenderResult> {
   const profile = await deps.profile();
+  let waka: WakaTimeData | null = null;
+  const warnings: string[] = [];
+  try {
+    waka = await deps.wakatime();
+  } catch (error) {
+    warnings.push(`wakatime card not refreshed: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  // README rows: stats + languages, wakatime + projects. Both cards of a row get the taller height.
+  const rowHeight = (a: (min: number) => string, b: (min: number) => string) => Math.max(cardHeight(a(0)), cardHeight(b(0)));
+  const stats = (min: number) => renderStatsCard(profile, deps.tokens, min);
+  const languages = (min: number) => renderLanguagesCard(profile.languages, deps.tokens, min);
+  const wakatime = (min: number) => renderWakaTimeCard(waka, deps.tokens, min);
+  const projects = (min: number) => renderProjectsCard(profile.pinned, deps.tokens, PROFILE_LOGIN, min);
+  const firstRow = rowHeight(stats, languages);
+  const secondRow = rowHeight(wakatime, projects);
   const files: Record<string, string> = {
     "whoami.svg": renderWhoamiCard(PROFILE, deps.tokens),
     "whoami-compact.svg": renderWhoamiCard(PROFILE, deps.tokens, "compact"),
-    "stats.svg": renderStatsCard(profile, deps.tokens),
-    "languages.svg": renderLanguagesCard(profile.languages, deps.tokens),
-    "projects.svg": renderProjectsCard(profile.pinned, deps.tokens),
+    "stats.svg": stats(firstRow),
+    "languages.svg": languages(firstRow),
+    "projects.svg": projects(secondRow),
   };
   const placeholders: Record<string, string> = {};
-  const warnings: string[] = [];
-  try {
-    files[WAKATIME_FILE] = renderWakaTimeCard(await deps.wakatime(), deps.tokens);
-  } catch (error) {
-    warnings.push(`wakatime card not refreshed: ${error instanceof Error ? error.message : String(error)}`);
-    placeholders[WAKATIME_FILE] = renderWakaTimeCard(null, deps.tokens);
-  }
+  if (waka === null) placeholders[WAKATIME_FILE] = wakatime(secondRow);
+  else files[WAKATIME_FILE] = wakatime(secondRow);
   return { files, placeholders, warnings };
 }
 

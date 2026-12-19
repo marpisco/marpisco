@@ -8,7 +8,7 @@ const EMPTY_BOTTOM = 20;
 const CAPTION_GAP = 26;
 const CAPTION_SIZE = 13;
 
-export function renderLanguagesCard(languages: readonly LanguageTotal[], tokens: Tokens): string {
+export function renderLanguagesCard(languages: readonly LanguageTotal[], tokens: Tokens, minHeight = 0): string {
   const width = contentWidth(CARD_HALF);
   const shown = languages.slice(0, MAX_ROWS);
   const body =
@@ -32,6 +32,7 @@ export function renderLanguagesCard(languages: readonly LanguageTotal[], tokens:
   return cardFrame({
     title: "languages",
     width: CARD_HALF,
+    minHeight,
     height: frameHeight(shown.length === 0 ? EMPTY_BOTTOM : captionY + 6),
     body: shown.length === 0 ? body : `${body}\n${caption}`,
     tokens,

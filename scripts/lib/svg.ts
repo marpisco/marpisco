@@ -89,11 +89,14 @@ export function cardFrame(opts: {
   title: string;
   width: number;
   height: number;
+  /** Pads the card to at least this height (flat background), so a row of cards lines up. */
+  minHeight?: number;
   body: string;
   tokens: Tokens;
   description: string;
 }): string {
-  const { width, height, tokens: t } = opts;
+  const { width, tokens: t } = opts;
+  const height = Math.max(opts.height, opts.minHeight ?? 0);
   const title = escapeXml(opts.title);
   const description = escapeXml(opts.description);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="t d">

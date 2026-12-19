@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="284" viewBox="0 0 400 284" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="324" viewBox="0 0 400 324" role="img" aria-labelledby="t d">
 <title id="t">$ gh stats</title>
 <desc id="d">GitHub stats: repositories, stars, followers, contributions and streaks</desc>
-<rect width="400" height="284" fill="#0b0d0c"/>
+<rect width="400" height="324" fill="#0b0d0c"/>
 <text x="24" y="38" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9"><tspan fill="#7ee787">$ </tspan>gh stats</text>
 <g transform="translate(24 58)">
 <text x="0" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9aa39a">public repos</text>

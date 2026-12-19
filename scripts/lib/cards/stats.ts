@@ -5,7 +5,7 @@ import type { Tokens } from "../tokens";
 
 const ROW = 36;
 
-export function renderStatsCard(data: ProfileData, tokens: Tokens): string {
+export function renderStatsCard(data: ProfileData, tokens: Tokens, minHeight = 0): string {
   const rows: [string, number, string][] = [
     ["public repos", data.publicRepos, tokens.heading],
     ["stars", data.stars, tokens.date],
@@ -24,6 +24,7 @@ export function renderStatsCard(data: ProfileData, tokens: Tokens): string {
   return cardFrame({
     title: "gh stats",
     width: CARD_HALF,
+    minHeight,
     height: frameHeight((rows.length - 1) * ROW + 22),
     body,
     tokens,

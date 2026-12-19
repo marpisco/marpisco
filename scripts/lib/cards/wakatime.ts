@@ -7,10 +7,10 @@ const ROW = 32;
 const TOP_LANGUAGES = 5;
 
 /** `null` renders the "no data yet" state (the stats API is down or not ready). */
-export function renderWakaTimeCard(data: WakaTimeData | null, tokens: Tokens): string {
+export function renderWakaTimeCard(data: WakaTimeData | null, tokens: Tokens, minHeight = 0): string {
   const width = contentWidth(CARD_HALF);
   const frame = (body: string, bottom: number, description: string) =>
-    cardFrame({ title: "wakatime", width: CARD_HALF, height: frameHeight(bottom), body, tokens, description });
+    cardFrame({ title: "wakatime", width: CARD_HALF, height: frameHeight(bottom), minHeight, body, tokens, description });
   if (data === null) {
     return frame(textRow({ x: 0, y: 14, text: "no data yet", fill: tokens.muted }), 20, "WakaTime coding time: no data yet");
   }

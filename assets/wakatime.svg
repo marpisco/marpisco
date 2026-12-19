@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="102" viewBox="0 0 400 102" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="228" viewBox="0 0 400 228" role="img" aria-labelledby="t d">
 <title id="t">$ wakatime</title>
 <desc id="d">WakaTime coding time: no data yet</desc>
-<rect width="400" height="102" fill="#0b0d0c"/>
+<rect width="400" height="228" fill="#0b0d0c"/>
 <text x="24" y="38" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9"><tspan fill="#7ee787">$ </tspan>wakatime</text>
 <g transform="translate(24 58)">
 <text x="0" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#6b736b">no data yet</text>
