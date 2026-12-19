@@ -92,3 +92,24 @@ ${opts.body}
 </svg>
 `;
 }
+
+/** Height shared by the half-width cards so a row of two lines up. */
+export const HALF_HEIGHT = 312;
+
+export function safeColor(color: string | null | undefined, fallback: string): string {
+  return color !== null && color !== undefined && /^#[0-9a-fA-F]{3,8}$/.test(color) ? color : fallback;
+}
+
+/** Word wrap to `max` characters per line; the last allowed line ends with an ellipsis when text remains. */
+export function wrapLines(text: string, max: number, maxLines: number): string[] {
+  const words = text.split(/\s+/).filter((w) => w !== "").map((w) => truncate(w, max));
+  const lines: string[] = [];
+  for (const word of words) {
+    const current = lines.at(-1);
+    if (current !== undefined && [...current].length + 1 + [...word].length <= max) lines[lines.length - 1] = `${current} ${word}`;
+    else lines.push(word);
+  }
+  if (lines.length <= maxLines) return lines;
+  const kept = lines.slice(0, maxLines - 1);
+  return [...kept, truncate(lines.slice(maxLines - 1).join(" "), max)];
+}

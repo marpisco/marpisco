@@ -1,0 +1,120 @@
+import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { renderLanguagesCard } from "../scripts/lib/cards/languages";
+import { renderProjectsCard } from "../scripts/lib/cards/projects";
+import { renderStatsCard } from "../scripts/lib/cards/stats";
+import { renderWakaTimeCard } from "../scripts/lib/cards/wakatime";
+import { renderWhoamiCard } from "../scripts/lib/cards/whoami";
+import type { ProfileData } from "../scripts/lib/github";
+import { CHAR_WIDTH_EM, PAD } from "../scripts/lib/svg";
+import { loadTokens } from "../scripts/lib/tokens";
+import type { WakaTimeData } from "../scripts/lib/wakatime";
+import { assertWellFormedSvg } from "./helpers/xml";
+
+const tokens = loadTokens();
+const profile = JSON.parse(readFileSync("fixtures/github.json", "utf8")) as ProfileData;
+const waka = JSON.parse(readFileSync("fixtures/wakatime.json", "utf8")) as WakaTimeData;
+const whoamiData = {
+  name: "Marco Pisco",
+  role: "software developer and system administrator",
+  bio: "From Portugal. I work with a lot of stuff on my day-to-day, mostly .NET and C#, and try to include a little bit of everything.",
+  site: "marcopisco.com",
+};
+
+const cards: [string, string, () => string][] = [
+  ["whoami", "whoami", () => renderWhoamiCard(whoamiData, tokens)],
+  ["gh stats", "gh stats", () => renderStatsCard(profile, tokens)],
+  ["languages", "languages", () => renderLanguagesCard(profile.languages, tokens)],
+  ["wakatime", "wakatime", () => renderWakaTimeCard(waka, tokens)],
+  ["ls projects/", "ls projects/", () => renderProjectsCard(profile.pinned, tokens)],
+];
+
+function unescapeXml(s: string): string {
+  return s.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&apos;", "'").replaceAll("&amp;", "&");
+}
+
+/** Every <text> must stay inside the frame: start-anchored ends before the right padding, end-anchored starts after the left one. */
+function assertTextInsideFrame(svg: string): void {
+  const width = Number(/<svg[^>]* width="(\d+)"/.exec(svg)?.[1]);
+  const inBody = svg.slice(svg.indexOf("<g transform"));
+  for (const m of inBody.matchAll(/<text x="([\d.]+)"[^>]*font-size="([\d.]+)"([^>]*)>([^<]*)<\/text>/g)) {
+    const x = Number(m[1]) + PAD;
+    const length = [...unescapeXml(m[4] ?? "")].length * Number(m[2]) * CHAR_WIDTH_EM;
+    if ((m[3] ?? "").includes('text-anchor="end"')) expect(x - length).toBeGreaterThanOrEqual(PAD - 1);
+    else expect(x + length).toBeLessThanOrEqual(width - PAD + 1);
+  }
+}
+
+for (const [name, command, render] of cards) {
+  test(`${name}: well formed, titled, deterministic, inside its frame`, () => {
+    const svg = render();
+    assertWellFormedSvg(svg);
+    expect(svg).toContain(`$ ${command}`);
+    expect(render()).toBe(svg);
+    expect(svg).not.toContain("null");
+    expect(svg).not.toContain("undefined");
+    expect(svg).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
+    assertTextInsideFrame(svg);
+  });
+}
+
+test("whoami wraps a long bio to two lines at most and ends with an ellipsis", () => {
+  const svg = renderWhoamiCard({ ...whoamiData, bio: "word ".repeat(100) }, tokens);
+  assertWellFormedSvg(svg);
+  assertTextInsideFrame(svg);
+  expect(svg).toContain("…");
+  expect(svg.match(/word/g)?.length).toBeLessThan(60);
+});
+
+test("whoami escapes its fields", () => {
+  const svg = renderWhoamiCard({ ...whoamiData, name: "A & <B>" }, tokens);
+  assertWellFormedSvg(svg);
+  expect(svg).toContain("A &amp; &lt;B&gt;");
+});
+
+test("stats shows 1.2k for 1234 stars and the streaks", () => {
+  const svg = renderStatsCard(profile, tokens);
+  expect(svg).toContain(">1.2k<");
+  expect(svg).toContain(">12<");
+  expect(svg).toContain(">87<");
+});
+
+test("languages bars never exceed the track and unknown colors fall back", () => {
+  const svg = renderLanguagesCard([{ name: "X", color: null, bytes: 1, percent: 140 }, { name: "Y", color: 'bad"', bytes: 1, percent: 5 }], tokens);
+  assertWellFormedSvg(svg);
+  const widths = [...svg.matchAll(/<rect x="0" y="[\d.]+" width="([\d.]+)" height="8"/g)].map((m) => Number(m[1]));
+  const track = Math.max(...widths);
+  expect(widths.every((w) => w <= track)).toBe(true);
+  expect(svg).not.toContain('bad"');
+});
+
+test("languages with no data renders a muted no data line", () => {
+  const svg = renderLanguagesCard([], tokens);
+  assertWellFormedSvg(svg);
+  expect(svg).toContain("no data yet");
+});
+
+test("wakatime shows the week total, the all time start and Other by name", () => {
+  const svg = renderWakaTimeCard(waka, tokens);
+  expect(svg).toContain("22h 18m");
+  expect(svg).toContain("since 2024-01-18");
+  expect(svg).toContain(">Other<");
+});
+
+test("wakatime without data renders the no data state", () => {
+  const svg = renderWakaTimeCard(null, tokens);
+  assertWellFormedSvg(svg);
+  expect(svg).toContain("$ wakatime");
+  expect(svg).toContain("no data yet");
+});
+
+test("projects: null description, escaping, long name and empty list", () => {
+  const svg = renderProjectsCard(profile.pinned, tokens);
+  expect(svg).not.toContain("null");
+  expect(svg).toContain("A &amp; B &lt;c&gt;");
+  expect(svg).toContain("…");
+  expect(svg).toContain("★ 1.2k");
+  const empty = renderProjectsCard([], tokens);
+  assertWellFormedSvg(empty);
+  expect(empty).toContain("nothing pinned yet");
+});

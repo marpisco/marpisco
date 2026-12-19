@@ -59,3 +59,19 @@ test("barRow: 0 percent draws only the track, 100 fills, 250 clamps", () => {
   const nan = barRow({ x: 0, y: 0, width: 100, percent: Number.NaN, fill: "#111111", track: "#222222" });
   expect(nan).toBe(zero);
 });
+
+import { safeColor, wrapLines } from "../scripts/lib/svg";
+
+test("wrapLines wraps on words, limits the lines and ends the last with an ellipsis", () => {
+  expect(wrapLines("aaa bbb ccc", 7, 2)).toEqual(["aaa bbb", "ccc"]);
+  expect(wrapLines("aaa bbb ccc ddd", 7, 2)).toEqual(["aaa bbb", "ccc ddd"]);
+  expect(wrapLines("aaa bbb ccc ddd eee", 7, 2)).toEqual(["aaa bbb", "ccc dd…"]);
+  expect(wrapLines("", 7, 2)).toEqual([]);
+  expect(wrapLines("abcdefghijkl", 5, 2)).toEqual(["abcdefghijkl".slice(0, 4) + "…"]);
+});
+
+test("safeColor accepts hex colors and falls back otherwise", () => {
+  expect(safeColor("#3178c6", "#999999")).toBe("#3178c6");
+  expect(safeColor(null, "#999999")).toBe("#999999");
+  expect(safeColor('red" onload="x', "#999999")).toBe("#999999");
+});
