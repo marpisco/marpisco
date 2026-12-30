@@ -25,7 +25,7 @@
 <text x="0" y="122" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9aa39a">contributions this year</text>
 <text x="352" y="122" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#f0f3f0">1.7k</text>
 <text x="0" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9aa39a">current streak</text>
-<text x="352" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#7ee787">10</text>
+<text x="352" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#7ee787">12</text>
 <text x="0" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9aa39a">longest streak</text>
 <text x="352" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#7ee787">14</text>
 </g>
@@ -58,24 +58,24 @@
 <text x="24" y="38" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#c9d1c9"><tspan fill="#7ee787">$ </tspan>wakatime</text>
 <g transform="translate(24 58)">
 <text x="0" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9aa39a">last 7 days</text>
-<text x="352" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#7ee787">54h 21m</text>
+<text x="352" y="14" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#7ee787">58h 25m</text>
 <text x="0" y="46" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">Other</text>
-<text x="352" y="46" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">55.8%</text>
-<rect x="0" y="54" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="54" width="196.56" height="8" rx="4" fill="#7ee787"/>
+<text x="352" y="46" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">58.3%</text>
+<rect x="0" y="54" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="54" width="205.22" height="8" rx="4" fill="#7ee787"/>
 <text x="0" y="78" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">Markdown</text>
-<text x="352" y="78" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">20.3%</text>
-<rect x="0" y="86" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="86" width="71.56" height="8" rx="4" fill="#7ee787"/>
+<text x="352" y="78" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">21.3%</text>
+<rect x="0" y="86" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="86" width="74.91" height="8" rx="4" fill="#7ee787"/>
 <text x="0" y="110" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">Bash</text>
-<text x="352" y="110" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">7.6%</text>
-<rect x="0" y="118" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="118" width="26.79" height="8" rx="4" fill="#7ee787"/>
+<text x="352" y="110" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">6.8%</text>
+<rect x="0" y="118" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="118" width="23.83" height="8" rx="4" fill="#7ee787"/>
 <text x="0" y="142" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">Go</text>
-<text x="352" y="142" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">4.3%</text>
-<rect x="0" y="150" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="150" width="14.96" height="8" rx="4" fill="#7ee787"/>
-<text x="0" y="174" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">Text</text>
-<text x="352" y="174" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">2.8%</text>
-<rect x="0" y="182" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="182" width="9.68" height="8" rx="4" fill="#7ee787"/>
+<text x="352" y="142" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">3.2%</text>
+<rect x="0" y="150" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="150" width="11.33" height="8" rx="4" fill="#7ee787"/>
+<text x="0" y="174" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#c9d1c9">Image (png)</text>
+<text x="352" y="174" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#9aa39a">2.7%</text>
+<rect x="0" y="182" width="352" height="8" rx="4" fill="#2f3630"/><rect x="0" y="182" width="9.47" height="8" rx="4" fill="#7ee787"/>
 <text x="0" y="214" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9aa39a">all time, since 2024-01-18</text>
-<text x="352" y="214" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#e3b341">1682h 5m</text>
+<text x="352" y="214" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end" fill="#e3b341">1696h 46m</text>
 </g>
 </g>
 <g transform="translate(0 1160)">
